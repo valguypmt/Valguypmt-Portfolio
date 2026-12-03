@@ -479,14 +479,14 @@ const applyLocale = language => {
     });
 
     document.querySelectorAll('.project-card-open').forEach(button => {
-        const projectStrings = localeMessages.en.projects;
+        const projectStrings = localeMessages[currentLanguage].projects;
         const project = projectStrings.items[button.dataset.projectKey];
         if (!project) {
             throw new Error(`Missing English project content: ${button.dataset.projectKey}`);
         }
 
         button.dataset.projectTitle = project.dialogTitle;
-        button.dataset.projectCategory = projectStrings.category;
+        button.dataset.projectCategory = project.category || projectStrings.category;
         button.dataset.projectDescription = project.description;
         button.setAttribute('aria-label', projectStrings.viewDetailsTemplate.replace('{title}', project.dialogTitle));
 
