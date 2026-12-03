@@ -120,6 +120,13 @@
         "cardTitle": "My Personal Portfolio",
         "description": "My personal portfolio website, featuring information about me, my journey, projects, and ways to get in touch!",
         "technologies": ["HTML5", "CSS3", "JavaScript", "Vite", "Three.js"]
+      },
+      "simpleAutoBackup": {
+        "dialogTitle": "Simple Auto Backup",
+        "cardTitle": "Simple Auto Backup",
+        "category": "Windows program",
+        "description": "A Windows program for creating manual and scheduled backups of the files and folders you care about.",
+        "technologies": ["C#", ".NET 10", "WPF"]
       }
     }
   },
