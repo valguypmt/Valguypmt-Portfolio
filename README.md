@@ -1,20 +1,16 @@
 # Valguy's Portfolio
 
-My personal portfolio website, built with React and Vite. It introduces me, shares my education journey and projects, and provides ways to contact me.
+My personal portfolio website, featuring information about me, my journey, projects, and ways to get in touch!
+
 
 ## Features
 
-- Responsive portfolio layout with Home, About (including the Journey timeline), Projects, and Contact.
-- English and Vietnamese translations, with the selected language remembered in the browser.
-- Dark and light themes, including theme-matched logos, icons, and hero backgrounds.
-- Animated Three.js hero graphic with a fallback for browsers where WebGL is unavailable.
-- A featured-project panel with a horizontal logo selector, localized details, technology lists, and repository or deployment links.
-- Background video and music controls.
-- Cinematic eased wheel and anchor scrolling, with reduced-motion support.
-- Desktop middle-click auto-scroll with pointer-controlled speed and direction.
-- Scroll-based navigation state and section reveal animations.
-- Contact form that prepares an email using the visitor's email application.
-- Hero entrance: the background fades in, then the navbar and hero fall into place. Lower panels and project cards keep their original fade-and-rise reveal as they enter view.
+- Responsive portfolio with Home, About and Journey, Projects, and Contact sections.
+- English and Vietnamese translations, Dark and light themes.
+- Animated Three.js hero scene, with a CSS fallback when WebGL is unavailable.
+- Hero livewallpaper and background music controls.
+- Custom cursorm, Smooth UI animations and scrolling
+- Staged entrance animation for the background, navbar, and hero, with fade-and-rise reveals for lower sections and project cards.
 
 ## Built With
 
