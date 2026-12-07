@@ -5,14 +5,12 @@
   },
   "header": {
     "brandHomeLabel": "Valguy home",
-    "backToTop": "Back to top",
     "logoAlt": "Valguy logo",
     "subtitle": "Infosec Student | Can Tho University",
     "navigationLabel": "Main navigation",
     "navigation": {
       "home": "Home",
       "about": "About Me",
-      "journey": "Journey",
       "projects": "Projects",
       "contact": "Contact"
     },
@@ -68,10 +66,6 @@
     }
   },
   "journey": {
-    "title": "MY LIFE JOURNEY",
-    "eyebrow": "Look back how far I've come",
-    "replay": "Still moving forward!",
-    "replayLabel": "Replay journey animation",
     "timelineLabel": "Journey timeline, scroll horizontally for more milestones",
     "milestones": [
       {
@@ -95,40 +89,13 @@
     "title": "MY PROJECTS",
     "eyebrow": "Experience is the best teacher",
     "more": "More on GitHub",
-    "category": "Website",
     "technologiesLabel": "Technologies used",
     "linksLabel": "Project links",
-    "closeDetailsLabel": "Close project details",
-    "viewDetailsTemplate": "View details for {title}",
+    "selectorLabel": "Choose a project",
+    "previousProject": "Scroll to previous projects",
+    "nextProject": "Scroll to more projects",
     "viewRepository": "View repository",
-    "viewDeployment": "View deployment",
-    "items": {
-      "sullivanserver": {
-        "dialogTitle": "Sullivan Server Website",
-        "cardTitle": "Sullivan Server Website",
-        "description": "Complete web portal and ecosystem built for our simple Minecraft community servers.",
-        "technologies": ["HTML5", "CSS3", "JavaScript"]
-      },
-      "studentPortal": {
-        "dialogTitle": "Student Account Portal",
-        "cardTitle": "Student Account Portal",
-        "description": "Online Student Account Management & Verification Portal built with HTML/CSS/JS and Supabase Backend for CTU CT005D05 course.",
-        "technologies": ["HTML5", "CSS3", "JavaScript", "Supabase"]
-      },
-      "portfolio": {
-        "dialogTitle": "My Personal Portfolio",
-        "cardTitle": "My Personal Portfolio",
-        "description": "My personal portfolio website, featuring information about me, my journey, projects, and ways to get in touch!",
-        "technologies": ["HTML5", "CSS3", "JavaScript", "Vite", "Three.js"]
-      },
-      "simpleAutoBackup": {
-        "dialogTitle": "Simple Auto Backup",
-        "cardTitle": "Simple Auto Backup",
-        "category": "Windows program",
-        "description": "A Windows program for creating manual and scheduled backups of the files and folders you care about.",
-        "technologies": ["C#", ".NET 10", "WPF"]
-      }
-    }
+    "viewDeployment": "View deployment"
   },
   "contact": {
     "title": "CONTACT ME",
