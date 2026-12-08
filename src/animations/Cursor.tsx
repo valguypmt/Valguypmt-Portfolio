@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { scrollByImmediately } from './SmoothScroll';
+import { scrollByImmediately } from './ScrollBehavior';
 
 const AUTO_SCROLL_DEAD_ZONE = 12;
 const AUTO_SCROLL_SPEED_PER_PIXEL = 14;

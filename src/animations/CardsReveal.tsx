@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 export default function CardsReveal() {
     useEffect(() => {
         const targets = Array.from(document.querySelectorAll(
-            '.about-me-panel, .projects-panel, .contact-panel, .project-card, .section-box',
+            '.about-me-panel, .skills-panel, .projects-panel, .contact-panel, .project-card, .section-box',
         ));
         if (!targets.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
             return undefined;

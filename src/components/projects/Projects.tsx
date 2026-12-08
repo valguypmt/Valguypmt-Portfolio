@@ -94,19 +94,21 @@ export default function ProjectsSection() {
 
     return (
         <section id="projects" className="projects-section" aria-labelledby="projects-title">
-            <div className="projects-panel">
-                <div className="projects-heading">
-                    <div>
-                        <h2 id="projects-title">{t('projects.title')}</h2>
-                        <p className="projects-eyebrow">{t('projects.eyebrow')}</p>
+            <div className="cinematic-scene-frame">
+                <div className="projects-panel">
+                    <div className="projects-heading">
+                        <div>
+                            <h2 id="projects-title">{t('projects.title')}</h2>
+                            <p className="projects-eyebrow">{t('projects.eyebrow')}</p>
+                        </div>
+                        <a className="projects-all-link" href="https://github.com/valguypmt" target="_blank" rel="noopener noreferrer">
+                            <GitHubIcon />
+                            <span>{t('projects.more')}</span>
+                            <ArrowIcon diagonal />
+                        </a>
                     </div>
-                    <a className="projects-all-link" href="https://github.com/valguypmt" target="_blank" rel="noopener noreferrer">
-                        <GitHubIcon />
-                        <span>{t('projects.more')}</span>
-                        <ArrowIcon diagonal />
-                    </a>
+                    <ProjectCard project={activeProject} selector={projectSelector} />
                 </div>
-                <ProjectCard project={activeProject} selector={projectSelector} />
             </div>
         </section>
     );
