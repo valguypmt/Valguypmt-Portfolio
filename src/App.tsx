@@ -3,16 +3,25 @@ import { PortfolioProvider, usePortfolio } from './PortfolioContext';
 import CardsReveal from './animations/CardsReveal';
 import CustomCursor from './animations/Cursor';
 import HeroReveal from './animations/HeroReveal';
-import SmoothScroll from './animations/SmoothScroll';
+import SmoothScroll from './animations/ScrollBehavior';
 import AboutCard from './components/About';
 import ContactCard from './components/Contact';
 import HeroSection from './components/Hero';
+import { GitHubIcon, LinkedInIcon, YouTubeIcon } from './components/Icons';
 import Navbar from './components/Navbar';
 import ProjectsSection from './components/projects/Projects';
+import SkillsSection from './components/Skill';
+
+const footerSocialLinks = [
+    { key: 'github', href: 'https://github.com/valguypmt', Icon: GitHubIcon },
+    { key: 'linkedin', href: 'https://www.linkedin.com/in/valguy-pmt-a09b56452/', Icon: LinkedInIcon },
+    { key: 'youtube', href: 'https://www.youtube.com/@ValguyYT', Icon: YouTubeIcon }
+] as const;
 
 function Portfolio() {
     const { t } = usePortfolio();
     const [theme, setTheme] = useState<'dark' | 'light'>(() => localStorage.getItem('site-theme') === 'light' ? 'light' : 'dark');
+    const [cinematicMode, setCinematicMode] = useState(() => localStorage.getItem('site-scroll-mode') !== 'normal');
     const [wallpaperPlaying, setWallpaperPlaying] = useState(true);
     const [activeSection, setActiveSection] = useState('hero');
     const [scrolled, setScrolled] = useState(false);
@@ -111,9 +120,17 @@ function Portfolio() {
         });
     };
 
+    const toggleScrollMode = () => {
+        setCinematicMode(current => {
+            const next = !current;
+            localStorage.setItem('site-scroll-mode', next ? 'cinematic' : 'normal');
+            return next;
+        });
+    };
+
     return (
         <>
-            <SmoothScroll />
+            <SmoothScroll cinematicMode={cinematicMode} />
             <HeroReveal />
             <CardsReveal />
             <div id="fixedBg" className={`fixed-bg${wallpaperPlaying ? '' : ' wallpaper-static'}`}>
@@ -146,11 +163,14 @@ function Portfolio() {
                 onThemeToggle={toggleTheme}
                 wallpaperPlaying={wallpaperPlaying}
                 onWallpaperToggle={() => setWallpaperPlaying(isPlaying => !isPlaying)}
+                cinematicMode={cinematicMode}
+                onScrollModeToggle={toggleScrollMode}
             />
 
             <main>
                 <HeroSection />
                 <AboutCard />
+                <SkillsSection />
                 <ProjectsSection />
                 <ContactCard />
             </main>
@@ -158,7 +178,32 @@ function Portfolio() {
             <div className="footer-shell">
                 <footer>
                     <div className="site-footer footer-thanks">
-                        <p>{t('footer.thankYou')}</p>
+                        <div className="footer-bottom-row">
+                            <div className="footer-bottom-left">
+                                <p>{t('footer.thankYou')}</p>
+                                <nav className="footer-social-links" aria-label={t('footer.socialLabel')}>
+                                    {footerSocialLinks.map(({ key, href, Icon }) => (
+                                        <a
+                                            className="footer-social-link"
+                                            href={href}
+                                            aria-label={`${t(`footer.social.${key}.name`)}: ${t(`footer.social.${key}.description`)}`}
+                                            title={t(`footer.social.${key}.name`)}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            key={key}
+                                        >
+                                            <Icon />
+                                        </a>
+                                    ))}
+                                </nav>
+                            </div>
+                            <nav className="footer-utility-links" aria-label={t('footer.utilityLabel')}>
+                                <a href="#hero">{t('footer.backToTop')}</a>
+                                <a href="https://github.com/valguypmt/Valguypmt-Portfolio" target="_blank" rel="noopener noreferrer">
+                                    {t('footer.siteSource')}
+                                </a>
+                            </nav>
+                        </div>
                     </div>
                 </footer>
             </div>

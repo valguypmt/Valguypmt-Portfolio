@@ -11,6 +11,7 @@
     "navigation": {
       "home": "Trang chủ",
       "about": "Giới thiệu",
+      "skills": "Kỹ năng",
       "projects": "Dự án",
       "contact": "Liên hệ"
     },
@@ -25,6 +26,10 @@
     "wallpaper": {
       "play": "Phát video nền",
       "pause": "Tạm dừng video nền"
+    },
+    "scrollMode": {
+      "toCinematic": "Chuyển sang cuộn điện ảnh",
+      "toNormal": "Chuyển sang cuộn bình thường"
     },
     "music": {
       "play": "Phát nhạc nền",
@@ -85,8 +90,51 @@
       }
     ]
   },
+  "skills": {
+    "title": "KỸ NĂNG CÁ NHÂN",
+    "eyebrow": "Công nghệ mình dùng và kỹ năng hiện tại",
+    "stackGroups": [
+      {
+        "title": "Ngôn ngữ lập trình",
+        "items": ["JavaScript", "TypeScript", "HTML", "CSS", "C#", "Python", "SQL"]
+      },
+      {
+        "title": "Môi trường thực thi",
+        "items": ["Node.js", ".NET"]
+      },
+      {
+        "title": "Frameworks",
+        "items": ["React", "WPF"]
+      },
+      {
+        "title": "Thư viện",
+        "items": ["Vite", "Three.js", "Lenis"]
+      },
+      {
+        "title": "Công cụ",
+        "items": ["Git", "GitHub", "VSCode", "Vercel", "Supabase"]
+      }
+    ],
+    "learningLabel": "ĐANG HỌC",
+    "learningGroups": [
+      {
+        "title": "Linux & Hệ thống",
+        "items": ["Quản trị hệ thống", "Shell, Bash & Script tự động hoá"]
+      },
+      {
+        "title": "Kiến trúc dự án",
+        "items": ["Dự án dễ dàng bảo trì/phát triển", "Clean code & quy trình làm việc hiệu quả"]
+      },
+      {
+        "title": "Techstack hiện đại",
+        "items": ["Hạ tầng hiện đại", "Công cụ phát triển hiệu quả"]
+      }
+    ],
+    "nextLabel": "ĐỊNH HƯỚNG TƯƠNG LAI",
+    "nextItems": ["Vững nền tảng công nghệ", "Đào sâu lĩnh vực chuyên ngành", "Tốt nghiệp loại Giỏi / Xuất sắc", "Chinh phục các chứng chỉ chuyên môn"]
+  },
   "projects": {
-    "title": "DỰ ÁN CÁ NHÂN",
+    "title": "DỰ ÁN CỦA MÌNH",
     "eyebrow": "Trải nghiệm là cách học tốt nhất",
     "more": "Xem thêm trên GitHub",
     "technologiesLabel": "Technologies used",
@@ -138,6 +186,24 @@
     }
   },
   "footer": {
+    "socialLabel": "Liên kết mạng xã hội",
+    "utilityLabel": "Điều hướng chân trang",
+    "backToTop": "Lên đầu trang",
+    "siteSource": "Mã nguồn trang web",
+    "social": {
+      "github": {
+        "name": "GitHub",
+        "description": "Xem các dự án của mình"
+      },
+      "linkedin": {
+        "name": "LinkedIn",
+        "description": "Kết nối với mình"
+      },
+      "youtube": {
+        "name": "YouTube",
+        "description": "@ValguyYT"
+      }
+    },
     "thankYou": "© 2026 Valguy. Bản quyền được bảo lưu."
   }
 }

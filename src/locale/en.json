@@ -11,6 +11,7 @@
     "navigation": {
       "home": "Home",
       "about": "About Me",
+      "skills": "Skills",
       "projects": "Projects",
       "contact": "Contact"
     },
@@ -25,6 +26,10 @@
     "wallpaper": {
       "play": "Play wallpaper video",
       "pause": "Pause wallpaper video"
+    },
+    "scrollMode": {
+      "toCinematic": "Switch to cinematic scrolling",
+      "toNormal": "Switch to normal scrolling"
     },
     "music": {
       "play": "Play background music",
@@ -85,8 +90,51 @@
       }
     ]
   },
+  "skills": {
+    "title": "SKILLS & TECHNOLOGIES",
+    "eyebrow": "Technologies I use and my current skills",
+    "stackGroups": [
+      {
+        "title": "Languages",
+        "items": ["JavaScript", "TypeScript", "HTML", "CSS", "C#", "Python", "SQL"]
+      },
+      {
+        "title": "Runtime",
+        "items": ["Node.js", ".NET"]
+      },
+      {
+        "title": "Frameworks",
+        "items": ["React", "WPF"]
+      },
+      {
+        "title": "Libraries",
+        "items": ["Vite", "Three.js", "Lenis"]
+      },
+      {
+        "title": "Tools",
+        "items": ["Git", "GitHub", "VSCode", "Vercel", "Supabase"]
+      }
+    ],
+    "learningLabel": "CURRENTLY LEARNING",
+    "learningGroups": [
+      {
+        "title": "Linux & Systems",
+        "items": ["System administration", "Shell, Bash & Automatic scripting"]
+      },
+      {
+        "title": "Project Architecture",
+        "items": ["Maintainable project", "Clean code & workflow"]
+      },
+      {
+        "title": "Modern Tech Stack",
+        "items": ["Modern infrastructure", "Effective development tools"]
+      }
+    ],
+    "nextLabel": "FUTURE DIRECTION",
+    "nextItems": ["Build a solid tech foundation", "Specialize in a core field", "Graduate with excellent degree", "Obtain industry certifications"]
+  },
   "projects": {
-    "title": "MY PROJECTS",
+    "title": "PROJECTS",
     "eyebrow": "Experience is the best teacher",
     "more": "More on GitHub",
     "technologiesLabel": "Technologies used",
@@ -138,6 +186,24 @@
     }
   },
   "footer": {
+    "socialLabel": "Social links",
+    "utilityLabel": "Footer navigation",
+    "backToTop": "Back to top",
+    "siteSource": "Site source",
+    "social": {
+      "github": {
+        "name": "GitHub",
+        "description": "View my projects"
+      },
+      "linkedin": {
+        "name": "LinkedIn",
+        "description": "Connect with me"
+      },
+      "youtube": {
+        "name": "YouTube",
+        "description": "@ValguyYT"
+      }
+    },
     "thankYou": "© 2026 Valguy. All rights reserved."
   }
 }

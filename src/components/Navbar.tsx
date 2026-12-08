@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { usePortfolio } from '../PortfolioContext';
 import useBackgroundMusic from './MusicControl';
-import { MusicIcon, ThemeIcon, WallpaperIcon } from './Icons';
+import { MusicIcon, ScrollModeIcon, ThemeIcon, WallpaperIcon } from './Icons';
 
 type NavbarProps = {
     activeSection: string;
@@ -10,9 +10,11 @@ type NavbarProps = {
     onThemeToggle: () => void;
     wallpaperPlaying: boolean;
     onWallpaperToggle: () => void;
+    cinematicMode: boolean;
+    onScrollModeToggle: () => void;
 };
 
-export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, wallpaperPlaying, onWallpaperToggle }: NavbarProps) {
+export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, wallpaperPlaying, onWallpaperToggle, cinematicMode, onScrollModeToggle }: NavbarProps) {
     const { language, changeLanguage, t } = usePortfolio();
     const music = useBackgroundMusic();
     const musicWrapRef = useRef<HTMLDivElement | null>(null);
@@ -70,6 +72,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
     const links = [
         ['hero', 'header.navigation.home'],
         ['about-me', 'header.navigation.about'],
+        ['skills', 'header.navigation.skills'],
         ['projects', 'header.navigation.projects'],
         ['contact', 'header.navigation.contact']
     ] as const;
@@ -134,6 +137,17 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                         onClick={onWallpaperToggle}
                     >
                         <WallpaperIcon playing={wallpaperPlaying} />
+                    </button>
+                    <button
+                        className="header-control scroll-mode-control"
+                        type="button"
+                        aria-label={t(cinematicMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toCinematic')}
+                        aria-pressed={cinematicMode}
+                        data-selected={cinematicMode ? 'cinematic' : 'normal'}
+                        title={t(cinematicMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toCinematic')}
+                        onClick={onScrollModeToggle}
+                    >
+                        <ScrollModeIcon cinematic={cinematicMode} />
                     </button>
                     <div ref={musicWrapRef} className={`music-control-wrap${volumeOpen ? ' is-volume-open' : ''}`}>
                         <button

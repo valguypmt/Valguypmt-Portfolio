@@ -6,8 +6,7 @@ const socialLinks = [
     { key: 'facebook', href: 'https://www.facebook.com/valguypmt', icon: 'facebook' },
     { key: 'discord', href: 'https://discord.com/users/892308773899739147', icon: 'discord' },
     { key: 'zalo', href: 'https://zalo.me/0911252707', icon: 'zalo' },
-    { key: 'email', href: 'mailto:valguypmt@gmail.com', icon: 'email' },
-    { key: 'youtube', href: 'https://www.youtube.com/@ValguyYT', icon: 'youtube' }
+    { key: 'email', href: 'mailto:valguypmt@gmail.com', icon: 'email' }
 ] as const;
 
 type SocialIconType = (typeof socialLinks)[number]['icon'];
@@ -35,11 +34,7 @@ function SocialIcon({ type }: { type: SocialIconType }) {
             </span>
         );
     }
-    return (
-        <span className="contact-social-icon contact-icon-youtube" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.1a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.5A3 3 0 0 0 1 7.1 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.9 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.9 31 31 0 0 0-.5-4.9ZM9.8 15.8V8.2l6.5 3.8-6.5 3.8Z" /></svg>
-        </span>
-    );
+    return null;
 }
 
 export default function ContactCard() {
@@ -62,55 +57,57 @@ export default function ContactCard() {
 
     return (
         <section id="contact" className="contact-section" aria-labelledby="contact-title">
-            <div className="contact-panel">
-                <div className="contact-heading">
-                    <h2 id="contact-title">{t('contact.title')}</h2>
-                    <p className="contact-eyebrow">{t('contact.intro')}</p>
-                    <p />
-                </div>
-                <div className="contact-layout">
-                    <form className="contact-form" onSubmit={sendMessage}>
-                        <div className="contact-fields">
-                            <label className="contact-field">
-                                <span>{t('contact.form.name')}</span>
-                                <input type="text" name="name" autoComplete="name" placeholder={t('contact.form.namePlaceholder')} required />
-                            </label>
-                            <label className="contact-field">
-                                <span>{t('contact.form.email')}</span>
-                                <input type="email" name="email" autoComplete="email" placeholder={t('contact.form.emailPlaceholder')} required />
-                            </label>
-                            <label className="contact-field contact-field-wide">
-                                <span>{t('contact.form.subject')}</span>
-                                <input type="text" name="subject" placeholder={t('contact.form.subjectPlaceholder')} required />
-                            </label>
-                            <label className="contact-field contact-field-wide">
-                                <span>{t('contact.form.message')}</span>
-                                <textarea name="message" rows={5} placeholder={t('contact.form.messagePlaceholder')} required />
-                            </label>
-                        </div>
-                        <div className="contact-form-footer">
-                            <button className="contact-submit" type="submit">
-                                <span>{t('contact.form.submit')}</span>
-                                <ArrowIcon />
-                            </button>
-                        </div>
-                    </form>
+            <div className="cinematic-scene-frame">
+                <div className="contact-panel">
+                    <div className="contact-heading">
+                        <h2 id="contact-title">{t('contact.title')}</h2>
+                        <p className="contact-eyebrow">{t('contact.intro')}</p>
+                        <p />
+                    </div>
+                    <div className="contact-layout">
+                        <form className="contact-form" onSubmit={sendMessage}>
+                            <div className="contact-fields">
+                                <label className="contact-field">
+                                    <span>{t('contact.form.name')}</span>
+                                    <input type="text" name="name" autoComplete="name" placeholder={t('contact.form.namePlaceholder')} required />
+                                </label>
+                                <label className="contact-field">
+                                    <span>{t('contact.form.email')}</span>
+                                    <input type="email" name="email" autoComplete="email" placeholder={t('contact.form.emailPlaceholder')} required />
+                                </label>
+                                <label className="contact-field contact-field-wide">
+                                    <span>{t('contact.form.subject')}</span>
+                                    <input type="text" name="subject" placeholder={t('contact.form.subjectPlaceholder')} required />
+                                </label>
+                                <label className="contact-field contact-field-wide">
+                                    <span>{t('contact.form.message')}</span>
+                                    <textarea name="message" rows={5} placeholder={t('contact.form.messagePlaceholder')} required />
+                                </label>
+                            </div>
+                            <div className="contact-form-footer">
+                                <button className="contact-submit" type="submit">
+                                    <span>{t('contact.form.submit')}</span>
+                                    <ArrowIcon />
+                                </button>
+                            </div>
+                        </form>
 
-                    <aside className="contact-links" aria-label={t('contact.socialLabel')}>
-                        <h3>{t('contact.socialHeading')}</h3>
-                        <div className="contact-social-list">
-                            {socialLinks.map(link => (
-                                <a className="contact-social-link" href={link.href} target={link.key === 'email' ? undefined : '_blank'} rel={link.key === 'email' ? undefined : 'noopener noreferrer'} key={link.key}>
-                                    <SocialIcon type={link.icon} />
-                                    <span className="contact-social-copy">
-                                        <strong>{t(`contact.social.${link.key}.name`)}</strong>
-                                        <small>{t(`contact.social.${link.key}.description`)}</small>
-                                    </span>
-                                    <ArrowIcon className="contact-social-arrow" diagonal />
-                                </a>
-                            ))}
-                        </div>
-                    </aside>
+                        <aside className="contact-links" aria-label={t('contact.socialLabel')}>
+                            <h3>{t('contact.socialHeading')}</h3>
+                            <div className="contact-social-list">
+                                {socialLinks.map(link => (
+                                    <a className="contact-social-link" href={link.href} target={link.key === 'email' ? undefined : '_blank'} rel={link.key === 'email' ? undefined : 'noopener noreferrer'} key={link.key}>
+                                        <SocialIcon type={link.icon} />
+                                        <span className="contact-social-copy">
+                                            <strong>{t(`contact.social.${link.key}.name`)}</strong>
+                                            <small>{t(`contact.social.${link.key}.description`)}</small>
+                                        </span>
+                                        <ArrowIcon className="contact-social-arrow" diagonal />
+                                    </a>
+                                ))}
+                            </div>
+                        </aside>
+                    </div>
                 </div>
             </div>
         </section>

@@ -8,25 +8,27 @@ export default function AboutCard() {
 
     return (
         <section id="about-me" className="about-me-section" aria-labelledby="about-me-title">
-            <div className="about-me-panel">
-                <div className="about-me-content">
-                    <p className="about-me-eyebrow">{t('about.eyebrow')}</p>
-                    <h2 id="about-me-title" className="about-me-title">
-                        <span className="about-me-title-first">{t('about.titleFirst')}</span>
-                        <br />
-                        <span>{t('about.titleSecond')}</span>
-                    </h2>
-                    <p className="about-me-copy">{t('about.copy')}</p>
+            <div className="cinematic-scene-frame">
+                <div className="about-me-panel">
+                    <div className="about-me-content">
+                        <p className="about-me-eyebrow">{t('about.eyebrow')}</p>
+                        <h2 id="about-me-title" className="about-me-title">
+                            <span className="about-me-title-first">{t('about.titleFirst')}</span>
+                            <br />
+                            <span>{t('about.titleSecond')}</span>
+                        </h2>
+                        <p className="about-me-copy">{t('about.copy')}</p>
+                    </div>
+                    <dl className="about-me-facts" aria-label={t('about.factsLabel')}>
+                        {facts.map(fact => (
+                            <div className="about-me-fact" key={fact}>
+                                <dt>{t(`about.facts.${fact}Label`)}</dt>
+                                <dd>{t(`about.facts.${fact}Value`)}</dd>
+                            </div>
+                        ))}
+                    </dl>
+                    <JourneyTimeline />
                 </div>
-                <dl className="about-me-facts" aria-label={t('about.factsLabel')}>
-                    {facts.map(fact => (
-                        <div className="about-me-fact" key={fact}>
-                            <dt>{t(`about.facts.${fact}Label`)}</dt>
-                            <dd>{t(`about.facts.${fact}Value`)}</dd>
-                        </div>
-                    ))}
-                </dl>
-                <JourneyTimeline />
             </div>
         </section>
     );
