@@ -94,7 +94,7 @@ export default function ProjectsSection() {
 
     return (
         <section id="projects" className="projects-section" aria-labelledby="projects-title">
-            <div className="cinematic-scene-frame">
+            <div className="focus-scene-frame">
                 <div className="projects-panel">
                     <div className="projects-heading">
                         <div>

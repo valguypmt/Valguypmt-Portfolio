@@ -57,7 +57,7 @@ export default function ContactCard() {
 
     return (
         <section id="contact" className="contact-section" aria-labelledby="contact-title">
-            <div className="cinematic-scene-frame">
+            <div className="focus-scene-frame">
                 <div className="contact-panel">
                     <div className="contact-heading">
                         <h2 id="contact-title">{t('contact.title')}</h2>

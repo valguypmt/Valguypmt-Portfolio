@@ -10,11 +10,11 @@ type NavbarProps = {
     onThemeToggle: () => void;
     wallpaperPlaying: boolean;
     onWallpaperToggle: () => void;
-    cinematicMode: boolean;
+    focusMode: boolean;
     onScrollModeToggle: () => void;
 };
 
-export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, wallpaperPlaying, onWallpaperToggle, cinematicMode, onScrollModeToggle }: NavbarProps) {
+export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, wallpaperPlaying, onWallpaperToggle, focusMode, onScrollModeToggle }: NavbarProps) {
     const { language, changeLanguage, t } = usePortfolio();
     const music = useBackgroundMusic();
     const musicWrapRef = useRef<HTMLDivElement | null>(null);
@@ -141,13 +141,13 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                     <button
                         className="header-control scroll-mode-control"
                         type="button"
-                        aria-label={t(cinematicMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toCinematic')}
-                        aria-pressed={cinematicMode}
-                        data-selected={cinematicMode ? 'cinematic' : 'normal'}
-                        title={t(cinematicMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toCinematic')}
+                        aria-label={t(focusMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toFocus')}
+                        aria-pressed={focusMode}
+                        data-selected={focusMode ? 'focus' : 'normal'}
+                        title={t(focusMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toFocus')}
                         onClick={onScrollModeToggle}
                     >
-                        <ScrollModeIcon cinematic={cinematicMode} />
+                        <ScrollModeIcon focus={focusMode} />
                     </button>
                     <div ref={musicWrapRef} className={`music-control-wrap${volumeOpen ? ' is-volume-open' : ''}`}>
                         <button

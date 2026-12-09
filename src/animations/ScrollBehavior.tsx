@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import Lenis from 'lenis';
 
 let lenisInstance: Lenis | null = null;
-const CINEMATIC_STAGES = [
+const FOCUS_STAGES = [
     { section: '#about-me', panel: '.about-me-panel' },
     { section: '#skills', panel: '.skills-panel' },
     { section: '#projects', panel: '.projects-panel' },
@@ -17,7 +17,7 @@ const smoothstep = (value: number) => {
 };
 
 type SmoothScrollProps = {
-    cinematicMode: boolean;
+    focusMode: boolean;
 };
 
 export function scrollByImmediately(delta: number) {
@@ -36,14 +36,14 @@ export function scrollByImmediately(delta: number) {
     scrollElement.scrollTo({ top: target, behavior: 'instant' });
 }
 
-export default function SmoothScroll({ cinematicMode }: SmoothScrollProps) {
+export default function SmoothScroll({ focusMode }: SmoothScrollProps) {
     useEffect(() => {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const cinematicViewport = window.matchMedia('(min-width: 851px) and (min-height: 700px)');
+        const focusViewport = window.matchMedia('(min-width: 851px) and (min-height: 700px)');
         if (reducedMotion.matches) return undefined;
 
         const lenis = new Lenis({
-            anchors: { duration: 1.3, easing: smoothstep },
+            anchors: { duration: 0.65, easing: smoothstep },
             autoRaf: true,
             lerp: 0.075,
             stopInertiaOnNavigate: true,
@@ -52,13 +52,13 @@ export default function SmoothScroll({ cinematicMode }: SmoothScrollProps) {
         lenisInstance = lenis;
 
         let frameId = 0;
-        const stages = CINEMATIC_STAGES.flatMap(({ section, panel }) => {
+        const stages = FOCUS_STAGES.flatMap(({ section, panel }) => {
             const stage = document.querySelector<HTMLElement>(section);
             const content = stage?.querySelector<HTMLElement>(panel);
             return stage && content ? [{ stage, content }] : [];
         });
-        const updateCinematicStages = () => {
-            if (!cinematicMode || !cinematicViewport.matches || !stages.length) return;
+        const updateFocusStages = () => {
+            if (!focusMode || !focusViewport.matches || !stages.length) return;
             const viewportHeight = window.innerHeight;
             stages.forEach(({ stage, content }, index) => {
                 const bounds = stage.getBoundingClientRect();
@@ -75,19 +75,19 @@ export default function SmoothScroll({ cinematicMode }: SmoothScrollProps) {
                 content.style.pointerEvents = opacity < 0.05 ? 'none' : 'auto';
             });
         };
-        const queueCinematicUpdate = () => {
+        const queueFocusUpdate = () => {
             if (frameId) return;
             frameId = window.requestAnimationFrame(() => {
                 frameId = 0;
-                updateCinematicStages();
+                updateFocusStages();
             });
         };
-        const syncCinematicMode = () => {
-            const enabled = cinematicMode && cinematicViewport.matches;
-            document.body.classList.toggle('cinematic-scroll-enabled', enabled);
-            document.documentElement.classList.toggle('cinematic-scroll-enabled', enabled);
+        const syncFocusMode = () => {
+            const enabled = focusMode && focusViewport.matches;
+            document.body.classList.toggle('focus-scroll-enabled', enabled);
+            document.documentElement.classList.toggle('focus-scroll-enabled', enabled);
             lenis.resize();
-            if (enabled) queueCinematicUpdate();
+            if (enabled) queueFocusUpdate();
             else {
                 stages.forEach(({ content }) => {
                     content.style.removeProperty('--scene-scale');
@@ -97,18 +97,18 @@ export default function SmoothScroll({ cinematicMode }: SmoothScrollProps) {
             }
         };
 
-        syncCinematicMode();
-        window.addEventListener('scroll', queueCinematicUpdate, { passive: true });
-        window.addEventListener('resize', syncCinematicMode);
-        cinematicViewport.addEventListener('change', syncCinematicMode);
+        syncFocusMode();
+        window.addEventListener('scroll', queueFocusUpdate, { passive: true });
+        window.addEventListener('resize', syncFocusMode);
+        focusViewport.addEventListener('change', syncFocusMode);
 
         return () => {
             if (frameId) window.cancelAnimationFrame(frameId);
-            window.removeEventListener('scroll', queueCinematicUpdate);
-            window.removeEventListener('resize', syncCinematicMode);
-            cinematicViewport.removeEventListener('change', syncCinematicMode);
-            document.body.classList.remove('cinematic-scroll-enabled');
-            document.documentElement.classList.remove('cinematic-scroll-enabled');
+            window.removeEventListener('scroll', queueFocusUpdate);
+            window.removeEventListener('resize', syncFocusMode);
+            focusViewport.removeEventListener('change', syncFocusMode);
+            document.body.classList.remove('focus-scroll-enabled');
+            document.documentElement.classList.remove('focus-scroll-enabled');
             stages.forEach(({ content }) => {
                 content.style.removeProperty('--scene-scale');
                 content.style.removeProperty('--scene-opacity');
@@ -117,7 +117,7 @@ export default function SmoothScroll({ cinematicMode }: SmoothScrollProps) {
             if (lenisInstance === lenis) lenisInstance = null;
             lenis.destroy();
         };
-    }, [cinematicMode]);
+    }, [focusMode]);
 
     return null;
 }

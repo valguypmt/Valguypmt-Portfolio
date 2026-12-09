@@ -21,7 +21,7 @@ const footerSocialLinks = [
 function Portfolio() {
     const { t } = usePortfolio();
     const [theme, setTheme] = useState<'dark' | 'light'>(() => localStorage.getItem('site-theme') === 'light' ? 'light' : 'dark');
-    const [cinematicMode, setCinematicMode] = useState(() => localStorage.getItem('site-scroll-mode') !== 'normal');
+    const [focusMode, setFocusMode] = useState(() => localStorage.getItem('site-scroll-mode') !== 'normal');
     const [wallpaperPlaying, setWallpaperPlaying] = useState(true);
     const [activeSection, setActiveSection] = useState('hero');
     const [scrolled, setScrolled] = useState(false);
@@ -121,16 +121,16 @@ function Portfolio() {
     };
 
     const toggleScrollMode = () => {
-        setCinematicMode(current => {
+        setFocusMode(current => {
             const next = !current;
-            localStorage.setItem('site-scroll-mode', next ? 'cinematic' : 'normal');
+            localStorage.setItem('site-scroll-mode', next ? 'focus' : 'normal');
             return next;
         });
     };
 
     return (
         <>
-            <SmoothScroll cinematicMode={cinematicMode} />
+            <SmoothScroll focusMode={focusMode} />
             <HeroReveal />
             <CardsReveal />
             <div id="fixedBg" className={`fixed-bg${wallpaperPlaying ? '' : ' wallpaper-static'}`}>
@@ -163,7 +163,7 @@ function Portfolio() {
                 onThemeToggle={toggleTheme}
                 wallpaperPlaying={wallpaperPlaying}
                 onWallpaperToggle={() => setWallpaperPlaying(isPlaying => !isPlaying)}
-                cinematicMode={cinematicMode}
+                focusMode={focusMode}
                 onScrollModeToggle={toggleScrollMode}
             />
 

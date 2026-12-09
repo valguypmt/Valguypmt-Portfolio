@@ -50,7 +50,7 @@ export default function HeroSection() {
 
     return (
         <section id="hero" className="hero-section">
-            <div className="cinematic-scene-frame">
+            <div className="focus-scene-frame">
                 <div className="hero-layout">
                     <div className="hero-content">
                         <p className="hero-eyebrow">

@@ -28,7 +28,7 @@
       "pause": "Tạm dừng video nền"
     },
     "scrollMode": {
-      "toCinematic": "Chuyển sang cuộn điện ảnh",
+      "toFocus": "Chuyển sang cuộn tập trung",
       "toNormal": "Chuyển sang cuộn bình thường"
     },
     "music": {

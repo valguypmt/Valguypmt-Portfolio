@@ -397,7 +397,11 @@ body.light-theme .about-me-panel {
 }
 
 .skills-panel {
-  padding: clamp(28px, 6vw, 64px);
+  display: flex;
+  min-height: min(660px, calc(100svh - 48px));
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 2.3vw, 32px);
   border: 1px solid var(--border-dark);
   border-radius: 20px;
   background-color: var(--card-bg);
@@ -406,7 +410,7 @@ body.light-theme .about-me-panel {
 }
 
 .skills-heading {
-  margin-bottom: 30px;
+  margin-bottom: clamp(14px, 2vh, 22px);
 }
 
 .skills-eyebrow {
@@ -444,7 +448,7 @@ body.light-theme .about-me-panel {
   grid-template-columns: minmax(120px, 0.28fr) minmax(0, 1fr);
   align-items: center;
   gap: 24px;
-  padding: 24px 0;
+  padding: 18px 0;
   border-bottom: 1px solid var(--border-dark);
 }
 
@@ -486,6 +490,7 @@ body.light-theme .about-me-panel {
   color: var(--text-white);
   font-size: 0.86rem;
   line-height: 1.35;
+  transition: color 180ms ease, transform 180ms ease;
 }
 
 .skills-tech-logo {
@@ -495,6 +500,7 @@ body.light-theme .about-me-panel {
   flex: 0 0 20px;
   place-items: center;
   color: var(--text-white);
+  transition: color 180ms ease, transform 180ms ease;
 }
 
 svg.skills-tech-logo {
@@ -508,7 +514,7 @@ svg.skills-tech-logo {
 }
 
 .skills-learning-section {
-  margin-top: 32px;
+  margin-top: clamp(16px, 2vh, 24px);
 }
 
 .skills-learning-grid {
@@ -518,9 +524,10 @@ svg.skills-tech-logo {
 }
 
 .skills-learning-group {
-  padding: 18px 16px;
+  padding: 12px 10px;
   border-radius: 0 10px 10px 0;
   background: linear-gradient(90deg, var(--skill-tint), transparent 85%);
+  transition: background-color 180ms ease, transform 180ms ease;
 }
 
 .skills-learning-group p {
@@ -533,9 +540,9 @@ svg.skills-tech-logo {
 .skills-next {
   display: flex;
   align-items: center;
-  gap: 24px;
-  margin-top: 32px;
-  padding-top: 20px;
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
   border-top: 1px solid var(--border-dark);
 }
 
@@ -775,6 +782,12 @@ body.light-theme .projects-panel {
     box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28), 0 0 20px rgba(255, 255, 255, 0.08);
   }
 
+  .skills-panel:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.28), 0 0 20px rgba(255, 255, 255, 0.08);
+  }
+
   .contact-panel:hover {
     transform: translateY(-5px);
     border-color: rgba(255, 255, 255, 0.5);
@@ -782,6 +795,11 @@ body.light-theme .projects-panel {
   }
 
   body.light-theme .projects-panel:hover {
+    border-color: rgba(15, 23, 42, 0.3);
+    box-shadow: 0 22px 54px rgba(15, 23, 42, 0.14), 0 0 20px rgba(15, 23, 42, 0.08);
+  }
+
+  body.light-theme .skills-panel:hover {
     border-color: rgba(15, 23, 42, 0.3);
     box-shadow: 0 22px 54px rgba(15, 23, 42, 0.14), 0 0 20px rgba(15, 23, 42, 0.08);
   }
@@ -806,6 +824,7 @@ body.light-theme .projects-panel {
   background-color: var(--card-bg);
   color: var(--text-white);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease;
   transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease;
 }
 
@@ -1459,10 +1478,10 @@ body {
   overflow-x: hidden;
 }
 
-body.cinematic-scroll-enabled #about-me,
-body.cinematic-scroll-enabled #skills,
-body.cinematic-scroll-enabled #projects,
-body.cinematic-scroll-enabled #contact {
+body.focus-scroll-enabled #about-me,
+body.focus-scroll-enabled #skills,
+body.focus-scroll-enabled #projects,
+body.focus-scroll-enabled #contact {
   height: 200vh;
   height: 200svh;
   min-height: 0;
@@ -1472,23 +1491,23 @@ body.cinematic-scroll-enabled #contact {
   pointer-events: none;
 }
 
-body.cinematic-scroll-enabled #contact {
+body.focus-scroll-enabled #contact {
   margin-bottom: 0;
 }
 
-html.cinematic-scroll-enabled {
+html.focus-scroll-enabled {
   scroll-padding-top: 0;
 }
 
-body.cinematic-scroll-enabled #about-me,
-body.cinematic-scroll-enabled #skills,
-body.cinematic-scroll-enabled #projects,
-body.cinematic-scroll-enabled #contact {
+body.focus-scroll-enabled #about-me,
+body.focus-scroll-enabled #skills,
+body.focus-scroll-enabled #projects,
+body.focus-scroll-enabled #contact {
   scroll-margin-top: -33.333vh;
   scroll-margin-top: -33.333svh;
 }
 
-body.cinematic-scroll-enabled :is(#about-me, #skills, #projects, #contact) .cinematic-scene-frame > :is(.about-me-panel, .skills-panel, .projects-panel, .contact-panel) {
+body.focus-scroll-enabled :is(#about-me, #skills, #projects, #contact) .focus-scene-frame > :is(.about-me-panel, .skills-panel, .projects-panel, .contact-panel) {
   scale: var(--scene-scale, 1);
   opacity: var(--scene-opacity, 1);
   translate: 0 0;
@@ -1501,7 +1520,7 @@ body.cinematic-scroll-enabled :is(#about-me, #skills, #projects, #contact) .cine
     box-shadow 300ms ease;
 }
 
-body.cinematic-scroll-enabled :is(#about-me, #skills, #projects, #contact) .cinematic-scene-frame {
+body.focus-scroll-enabled :is(#about-me, #skills, #projects, #contact) .focus-scene-frame {
   position: sticky;
   top: 0;
   z-index: 1;
@@ -1514,21 +1533,21 @@ body.cinematic-scroll-enabled :is(#about-me, #skills, #projects, #contact) .cine
   pointer-events: none;
 }
 
-body.cinematic-scroll-enabled .about-me-section,
-body.cinematic-scroll-enabled .skills-section,
-body.cinematic-scroll-enabled .projects-section,
-body.cinematic-scroll-enabled .contact-section {
+body.focus-scroll-enabled .about-me-section,
+body.focus-scroll-enabled .skills-section,
+body.focus-scroll-enabled .projects-section,
+body.focus-scroll-enabled .contact-section {
   width: 100%;
 }
 
-body.cinematic-scroll-enabled .about-me-panel,
-body.cinematic-scroll-enabled .skills-panel,
-body.cinematic-scroll-enabled .projects-panel,
-body.cinematic-scroll-enabled .contact-panel {
+body.focus-scroll-enabled .about-me-panel,
+body.focus-scroll-enabled .skills-panel,
+body.focus-scroll-enabled .projects-panel,
+body.focus-scroll-enabled .contact-panel {
   width: min(1312px, calc(100% - 48px));
 }
 
-body.cinematic-scroll-enabled .skills-panel {
+body.focus-scroll-enabled .skills-panel {
   display: flex;
   min-height: min(660px, calc(100svh - 48px));
   flex-direction: column;
@@ -1536,29 +1555,29 @@ body.cinematic-scroll-enabled .skills-panel {
   padding: clamp(16px, 2.3vw, 32px);
 }
 
-body.cinematic-scroll-enabled .skills-heading {
+body.focus-scroll-enabled .skills-heading {
   margin-bottom: clamp(14px, 2vh, 22px);
 }
 
-body.cinematic-scroll-enabled .skills-stack-group {
+body.focus-scroll-enabled .skills-stack-group {
   padding: 18px 0;
 }
 
-body.cinematic-scroll-enabled .skills-learning-section {
+body.focus-scroll-enabled .skills-learning-section {
   margin-top: clamp(16px, 2vh, 24px);
 }
 
-body.cinematic-scroll-enabled .skills-learning-group {
+body.focus-scroll-enabled .skills-learning-group {
   padding: 12px 10px;
 }
 
-body.cinematic-scroll-enabled .skills-next {
+body.focus-scroll-enabled .skills-next {
   gap: 16px;
   margin-top: 20px;
   padding-top: 16px;
 }
 
-body.cinematic-scroll-enabled .projects-panel {
+body.focus-scroll-enabled .projects-panel {
   display: flex;
   height: min(660px, calc(100svh - 48px));
   min-height: 0;
@@ -1566,46 +1585,46 @@ body.cinematic-scroll-enabled .projects-panel {
   padding: clamp(16px, 2.3vw, 32px);
 }
 
-body.cinematic-scroll-enabled .projects-heading {
+body.focus-scroll-enabled .projects-heading {
   flex: 0 0 auto;
   margin-bottom: clamp(12px, 1.8vh, 20px);
 }
 
-body.cinematic-scroll-enabled .project-card {
+body.focus-scroll-enabled .project-card {
   min-height: 0;
   flex: 1 1 auto;
   grid-template-rows: minmax(0, 1fr);
 }
 
-body.cinematic-scroll-enabled .project-card-copy {
+body.focus-scroll-enabled .project-card-copy {
   min-height: 0;
   padding: clamp(10px, 1.7vh, 18px) 0;
 }
 
-body.cinematic-scroll-enabled .project-card-title {
+body.focus-scroll-enabled .project-card-title {
   padding-bottom: 10px;
 }
 
-body.cinematic-scroll-enabled .project-card-description {
+body.focus-scroll-enabled .project-card-description {
   margin-top: 12px;
 }
 
-body.cinematic-scroll-enabled .project-card-tech {
+body.focus-scroll-enabled .project-card-tech {
   margin-top: clamp(12px, 1.7vh, 18px);
 }
 
-body.cinematic-scroll-enabled .project-card-links {
+body.focus-scroll-enabled .project-card-links {
   margin-top: clamp(12px, 1.8vh, 20px);
 }
 
-body.cinematic-scroll-enabled .project-selector {
+body.focus-scroll-enabled .project-selector {
   padding-top: clamp(12px, 2.4vh, 24px);
 }
 
-body.cinematic-scroll-enabled .about-me-panel,
-body.cinematic-scroll-enabled .skills-panel,
-body.cinematic-scroll-enabled .projects-panel,
-body.cinematic-scroll-enabled .contact-panel {
+body.focus-scroll-enabled .about-me-panel,
+body.focus-scroll-enabled .skills-panel,
+body.focus-scroll-enabled .projects-panel,
+body.focus-scroll-enabled .contact-panel {
   transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease;
 }
 

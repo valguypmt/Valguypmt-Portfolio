@@ -12,6 +12,7 @@ My personal portfolio website, featuring information about me, my journey, proje
 - Hero video wallpaper and background music controls.
 - Custom cursor, staged entrance animation, and fade-and-rise reveals, with optional focus scrolling
 
+
 ## Built With
 
 - HTML5

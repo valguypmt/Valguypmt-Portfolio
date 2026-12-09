@@ -77,7 +77,7 @@ export default function SkillsSection() {
 
     return (
         <section id="skills" className="skills-section" aria-labelledby="skills-title">
-            <div className="cinematic-scene-frame">
+            <div className="focus-scene-frame">
                 <div className="skills-panel">
                     <header className="skills-heading">
                         <h2 id="skills-title">{t('skills.title')}</h2>

@@ -28,7 +28,7 @@
       "pause": "Pause wallpaper video"
     },
     "scrollMode": {
-      "toCinematic": "Switch to cinematic scrolling",
+      "toFocus": "Switch to focus scrolling",
       "toNormal": "Switch to normal scrolling"
     },
     "music": {

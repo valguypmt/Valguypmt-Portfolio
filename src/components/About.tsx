@@ -8,7 +8,7 @@ export default function AboutCard() {
 
     return (
         <section id="about-me" className="about-me-section" aria-labelledby="about-me-title">
-            <div className="cinematic-scene-frame">
+            <div className="focus-scene-frame">
                 <div className="about-me-panel">
                     <div className="about-me-content">
                         <p className="about-me-eyebrow">{t('about.eyebrow')}</p>
