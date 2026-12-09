@@ -69,7 +69,7 @@ export function initAmbientShapes(host: HTMLElement) {
         dodecahedron.position.copy(dodecahedronBasePosition);
         cylinder.position.copy(cylinderBasePosition);
         orbitRadius.set(worldPerPixelX * Math.min(sideGutter * 0.32, 20), worldPerPixelY * Math.min(sideGutter * 2, 112));
-        upperOrbitRadius.set(orbitRadius.x, worldPerPixelY * Math.min(sideGutter * 2.5, 128));
+        upperOrbitRadius.set(orbitRadius.x, worldPerPixelY * Math.min(sideGutter * 4.5, 216));
     };
     positionShapes();
     scene.add(pyramid, cube, dodecahedron, cylinder);

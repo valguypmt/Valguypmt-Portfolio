@@ -128,6 +128,7 @@ function ProjectCard({ project, selector }: ProjectCardProps) {
     const [displayedProject, setDisplayedProject] = useState(project);
     const displayedProjectRef = useRef(project);
     const [imageLoaded, setImageLoaded] = useState(false);
+    const [imageRevealEnabled, setImageRevealEnabled] = useState(true);
     const [transitionPhase, setTransitionPhase] = useState<TransitionPhase>('idle');
     const transitionTimeoutRef = useRef<number | null>(null);
 
@@ -198,7 +199,13 @@ function ProjectCard({ project, selector }: ProjectCardProps) {
                 </div>
                 {selector}
             </div>
-            <div className={`project-card-banner${transitionClass}`} aria-hidden="true">
+            <div
+                className={`project-card-banner${transitionClass}${imageRevealEnabled ? ' card-media-reveal' : ''}${imageLoaded ? ' has-image-loaded' : ''}`}
+                aria-hidden="true"
+                onAnimationEnd={event => {
+                    if (event.animationName === 'card-text-enter') setImageRevealEnabled(false);
+                }}
+            >
                 <img
                     className={`project-card-image${imageLoaded ? ' is-loaded' : ''}`}
                     src={displayedProject.image}

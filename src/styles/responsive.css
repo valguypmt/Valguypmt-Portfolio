@@ -320,6 +320,13 @@
     transition: none;
   }
 
+  .card-text-reveal {
+    animation: none !important;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
   .site-nav a,
   .site-nav a::after {
     transition: none;

@@ -197,6 +197,9 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                         </div>
                     </div>
                 </div>
+                <div className="nav-scroll-progress" aria-hidden="true">
+                    <span />
+                </div>
             </header>
             <audio ref={music.audioRef} preload="none" loop muted hidden>
                 <source src="/assets/Backgroundmusic.mp3" type="audio/mpeg" />

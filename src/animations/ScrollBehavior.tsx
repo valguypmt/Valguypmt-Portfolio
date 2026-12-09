@@ -73,6 +73,7 @@ export default function SmoothScroll({ focusMode }: SmoothScrollProps) {
                 content.style.setProperty('--scene-scale', String(0.82 + opacity * 0.18));
                 content.style.setProperty('--scene-opacity', String(opacity));
                 content.style.pointerEvents = opacity < 0.05 ? 'none' : 'auto';
+                if (opacity >= 0.95) content.classList.add('has-entered-focus');
             });
         };
         const queueFocusUpdate = () => {

@@ -100,6 +100,9 @@ function Portfolio() {
         setScrolled(scrollY > 50);
 
         if (navbar) {
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const pageProgress = maxScroll > 0 ? Math.min(Math.max(scrollY / maxScroll, 0), 1) : 0;
+            navbar.style.setProperty('--page-progress', String(pageProgress));
             const scrollPosition = scrollY + navbar.offsetHeight + 32;
             const sections = Array.from(navbar.querySelectorAll<HTMLAnchorElement>('.site-nav a'))
                 .map(link => {
@@ -189,41 +192,43 @@ function Portfolio() {
                 <AboutCard />
                 <SkillsSection />
                 <ProjectsSection />
-                <ContactCard />
-            </main>
 
-            <div className="footer-shell">
-                <footer>
-                    <div className="site-footer footer-thanks">
-                        <div className="footer-bottom-row">
-                            <div className="footer-bottom-left">
-                                <p>{t('footer.thankYou')}</p>
-                                <nav className="footer-social-links" aria-label={t('footer.socialLabel')}>
-                                    {footerSocialLinks.map(({ key, href, Icon }) => (
-                                        <a
-                                            className="footer-social-link"
-                                            href={href}
-                                            aria-label={`${t(`footer.social.${key}.name`)}: ${t(`footer.social.${key}.description`)}`}
-                                            title={t(`footer.social.${key}.name`)}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            key={key}
-                                        >
-                                            <Icon />
+                <div className="contact-footer-stage">
+                    <ContactCard />
+                    <div className="footer-shell">
+                        <footer role="contentinfo">
+                            <div className="site-footer footer-thanks">
+                                <div className="footer-bottom-row">
+                                    <div className="footer-bottom-left">
+                                        <p>{t('footer.thankYou')}</p>
+                                        <nav className="footer-social-links" aria-label={t('footer.socialLabel')}>
+                                            {footerSocialLinks.map(({ key, href, Icon }) => (
+                                                <a
+                                                    className="footer-social-link"
+                                                    href={href}
+                                                    aria-label={`${t(`footer.social.${key}.name`)}: ${t(`footer.social.${key}.description`)}`}
+                                                    title={t(`footer.social.${key}.name`)}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    key={key}
+                                                >
+                                                    <Icon />
+                                                </a>
+                                            ))}
+                                        </nav>
+                                    </div>
+                                    <nav className="footer-utility-links" aria-label={t('footer.utilityLabel')}>
+                                        <a href="#hero">{t('footer.backToTop')}</a>
+                                        <a href="https://github.com/valguypmt/Valguypmt-Portfolio" target="_blank" rel="noopener noreferrer">
+                                            {t('footer.siteSource')}
                                         </a>
-                                    ))}
-                                </nav>
+                                    </nav>
+                                </div>
                             </div>
-                            <nav className="footer-utility-links" aria-label={t('footer.utilityLabel')}>
-                                <a href="#hero">{t('footer.backToTop')}</a>
-                                <a href="https://github.com/valguypmt/Valguypmt-Portfolio" target="_blank" rel="noopener noreferrer">
-                                    {t('footer.siteSource')}
-                                </a>
-                            </nav>
-                        </div>
+                        </footer>
                     </div>
-                </footer>
-            </div>
+                </div>
+            </main>
             <CustomCursor />
         </>
     );
