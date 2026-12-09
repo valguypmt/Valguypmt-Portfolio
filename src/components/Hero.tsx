@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { usePortfolio } from '../PortfolioContext';
 import { ArrowIcon } from './Icons';
 
-export default function HeroSection() {
+export default function HeroSection({ threeEnabled }: { threeEnabled: boolean }) {
     const { t } = usePortfolio();
     const visualRef = useRef<HTMLDivElement | null>(null);
     const fallbackRef = useRef<HTMLDivElement | null>(null);
@@ -10,11 +10,14 @@ export default function HeroSection() {
 
     useEffect(() => {
         const host = visualRef.current;
-        if (!host) return undefined;
+        if (!host || !threeEnabled) {
+            setSceneReady(false);
+            return undefined;
+        }
 
         let active = true;
         let scene: { destroy: () => void } | null = null;
-        void import('../three/heroScene').then(({ initHeroThree }) => {
+        void import('../three/HeroScene').then(({ initHeroThree }) => {
             if (!active) return;
             try {
                 scene = initHeroThree(host);
@@ -34,7 +37,7 @@ export default function HeroSection() {
             active = false;
             scene?.destroy();
         };
-    }, []);
+    }, [threeEnabled]);
 
     const moveFallback = (event: PointerEvent<HTMLDivElement>) => {
         if (sceneReady || !fallbackRef.current || !visualRef.current) return;
@@ -88,7 +91,7 @@ export default function HeroSection() {
                             <span className="hero-orbit hero-orbit-three" />
                             <span className="hero-object-core">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-                                    <path d="m4 7 4 5 4-5 4 5 4-5M8 12l4 5 4-5" />
+                                    <path d="m5 5 7 14 7-14" />
                                 </svg>
                             </span>
                         </div>

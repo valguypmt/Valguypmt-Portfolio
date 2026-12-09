@@ -8,9 +8,10 @@ My personal portfolio website, featuring information about me, my journey, proje
 - Responsive portfolio with Home, About and Journey, Skills, Projects, and Contact sections.
 - English and Vietnamese translations, Dark and light themes.
 - Skills overview with technology groups, current learning, and future direction.
-- Animated Three.js hero scene, with a CSS fallback when WebGL is unavailable.
-- Hero video wallpaper and background music controls.
-- Custom cursor, staged entrance animation, and fade-and-rise reveals, with optional focus scrolling
+- Dynamic Three.js hero scene paired with ambient 3D geometry that animates into view on scroll.
+- Live wallpaper and background music toggle and control.
+- Low performance mode that pauses the live wallpaper and disables all Three.js scenes.
+- Custom cursor, staged entrance animation, and fade-and-rise reveals, with optional focus scrolling mode
 
 
 ## Built With
@@ -37,12 +38,12 @@ My personal portfolio website, featuring information about me, my journey, proje
 ├── tsconfig.json                           # TypeScript configuration
 ├── vercel.json                             # Vercel deployment settings
 ├── vite.config.mjs                         # Vite configuration
-├── public/.well-known/discord              # Discord Domain verification                      
+├── public/.well-known/discord              # Discord Domain verification                    
 │   └── assets/
 │       ├── images/                         # Hero, site, and project images
 │       │   └── projects/                   # Project thumbnails and logos
-│       ├── videos/                         # Light and dark hero livewallpaper
-│       └── OST.mp3                         # Background music
+│       ├── videos/                         # Light and dark hero live wallpaper
+│       └── Backgroundmusic.mp3             # Background music
 └── src/
     ├── animations/
     │   ├── CardsReveal.tsx                 # Scroll reveal for lower sections
@@ -56,6 +57,7 @@ My personal portfolio website, featuring information about me, my journey, proje
     │   ├── Icons.tsx                       # Reusable icons
     │   ├── MusicControl.ts                 # Background music controls
     │   ├── Navbar.tsx                      # Navigation bar
+    │   ├── AmbientShapes.tsx               # Lazy-loaded ambient Three.js shapes
     │   ├── Skill.tsx                       # Skills, technologies, and future plans
     │   └── projects/
     │       ├── Projects.tsx                # Showcase, project card, and selector
@@ -67,10 +69,24 @@ My personal portfolio website, featuring information about me, my journey, proje
     ├── locale/
     │   ├── en.json                         # English translations
     │   └── vi.json                         # Vietnamese translations
+    ├── styles/
+    │   ├── index.css                       # Ordered stylesheet entry point
+    │   ├── widgets.css                     # Lookup and utility styles
+    │   ├── sections.css                    # About, skills, projects, and contact
+    │   ├── layout.css                      # Global layout and scroll behavior
+    │   ├── hero.css                        # Hero and background styles
+    │   ├── footer.css                      # Footer and utility components
+    │   ├── header-controls.css             # Header and controls
+    │   ├── theme.css                       # Light and dark themes
+    │   └── responsive.css                  # Responsive and motion preferences
     ├── three/
-    │   └── heroScene.ts                    # Three.js hero scene
+    │   ├── AmbientShapes.ts                # Scroll-reactive background scene
+    │   ├── Cube.ts                         # Ambient cube geometry
+    │   ├── Cylinder.ts                     # Ambient cylinder geometry
+    │   ├── Dodecahedron.ts                 # Ambient dodecahedron geometry
+    │   ├── HeroScene.ts                    # Home logo hero scene
+    │   └── Pyramid.ts                      # Ambient pyramid geometry
     ├── App.tsx                             # Main page and site-level behavior
     ├── PortfolioContext.tsx                # Theme and language context
-    ├── index.css                           # Site styles and responsive layouts
     └── main.tsx                            # React entry point
 ```

@@ -10,6 +10,7 @@ import HeroSection from './components/Hero';
 import { GitHubIcon, LinkedInIcon, YouTubeIcon } from './components/Icons';
 import Navbar from './components/Navbar';
 import ProjectsSection from './components/projects/Projects';
+import AmbientShapes from './components/AmbientShapes';
 import SkillsSection from './components/Skill';
 
 const footerSocialLinks = [
@@ -22,7 +23,8 @@ function Portfolio() {
     const { t } = usePortfolio();
     const [theme, setTheme] = useState<'dark' | 'light'>(() => localStorage.getItem('site-theme') === 'light' ? 'light' : 'dark');
     const [focusMode, setFocusMode] = useState(() => localStorage.getItem('site-scroll-mode') !== 'normal');
-    const [wallpaperPlaying, setWallpaperPlaying] = useState(true);
+    const [lowPerformanceMode, setLowPerformanceMode] = useState(() => localStorage.getItem('site-low-performance') === 'true');
+    const wallpaperPlaying = !lowPerformanceMode;
     const [activeSection, setActiveSection] = useState('hero');
     const [scrolled, setScrolled] = useState(false);
     const headerVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -37,8 +39,9 @@ function Portfolio() {
 
     useEffect(() => {
         const video = headerVideoRef.current;
-        const source = video?.querySelector('source');
-        if (!video || !source) return undefined;
+        if (!video) return undefined;
+
+        const source = video.querySelector('source');
 
         video.muted = true;
         video.loop = true;
@@ -46,6 +49,13 @@ function Portfolio() {
         video.autoplay = wallpaperPlaying;
         video.dataset.theme = theme;
         video.poster = `/assets/images/header-${theme}.webp`;
+        if (!wallpaperPlaying || !source) {
+            video.pause();
+            video.removeAttribute('src');
+            video.load();
+            return undefined;
+        }
+
         source.type = theme === 'dark' ? 'video/webm' : 'video/mp4';
         source.src = theme === 'dark' ? '/assets/videos/header-dark.webm' : '/assets/videos/header-light.mp4';
 
@@ -76,6 +86,10 @@ function Portfolio() {
             document.removeEventListener('visibilitychange', handleVisibility);
         };
     }, [theme, wallpaperPlaying]);
+
+    useEffect(() => {
+        localStorage.setItem('site-low-performance', String(lowPerformanceMode));
+    }, [lowPerformanceMode]);
 
     const updateScrollState = useCallback(() => {
         const navbar = document.getElementById('navbar');
@@ -147,28 +161,31 @@ function Portfolio() {
                     poster={`/assets/images/header-${theme}.webp`}
                     aria-hidden="true"
                 >
-                    <source
-                        key={theme}
-                        src={theme === 'dark' ? '/assets/videos/header-dark.webm' : '/assets/videos/header-light.mp4'}
-                        type={theme === 'dark' ? 'video/webm' : 'video/mp4'}
-                    />
+                    {wallpaperPlaying && (
+                        <source
+                            key={theme}
+                            src={theme === 'dark' ? '/assets/videos/header-dark.webm' : '/assets/videos/header-light.mp4'}
+                            type={theme === 'dark' ? 'video/webm' : 'video/mp4'}
+                        />
+                    )}
                 </video>
                 <div ref={bgOverlayRef} id="bgOverlay" style={{ opacity: 0.4 }} />
             </div>
+            {!lowPerformanceMode && <AmbientShapes />}
 
             <Navbar
                 activeSection={activeSection}
                 scrolled={scrolled}
                 theme={theme}
                 onThemeToggle={toggleTheme}
-                wallpaperPlaying={wallpaperPlaying}
-                onWallpaperToggle={() => setWallpaperPlaying(isPlaying => !isPlaying)}
+                lowPerformanceMode={lowPerformanceMode}
+                onLowPerformanceToggle={() => setLowPerformanceMode(mode => !mode)}
                 focusMode={focusMode}
                 onScrollModeToggle={toggleScrollMode}
             />
 
             <main>
-                <HeroSection />
+                <HeroSection threeEnabled={!lowPerformanceMode} />
                 <AboutCard />
                 <SkillsSection />
                 <ProjectsSection />

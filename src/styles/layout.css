@@ -1,0 +1,283 @@
+:root {
+  --accent-color: #EF4444;
+  --bg-color: #121212;
+  --text-main: #cccccc;
+  --border-color: #222222;
+}
+
+/* Universal Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0c0e12;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+.scroll-shapes {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 600ms ease;
+}
+
+.scroll-shapes.is-visible {
+  opacity: 1;
+}
+
+.scroll-shapes canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body.focus-scroll-enabled #about-me,
+body.focus-scroll-enabled #skills,
+body.focus-scroll-enabled #projects,
+body.focus-scroll-enabled #contact {
+  height: 200vh;
+  height: 200svh;
+  min-height: 0;
+  margin: 0 0 -133.333vh;
+  margin-bottom: -133.333svh;
+  padding: 0;
+  pointer-events: none;
+}
+
+body.focus-scroll-enabled #contact {
+  margin-bottom: 0;
+}
+
+html.focus-scroll-enabled {
+  scroll-padding-top: 0;
+}
+
+body.focus-scroll-enabled #about-me,
+body.focus-scroll-enabled #skills,
+body.focus-scroll-enabled #projects,
+body.focus-scroll-enabled #contact {
+  scroll-margin-top: -33.333vh;
+  scroll-margin-top: -33.333svh;
+}
+
+body.focus-scroll-enabled :is(#about-me, #skills, #projects, #contact) .focus-scene-frame > :is(.about-me-panel, .skills-panel, .projects-panel, .contact-panel) {
+  scale: var(--scene-scale, 1);
+  opacity: var(--scene-opacity, 1);
+  translate: 0 0;
+  transition:
+    opacity 0s,
+    scale 0s,
+    translate 0s,
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+body.focus-scroll-enabled :is(#about-me, #skills, #projects, #contact) .focus-scene-frame {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+body.focus-scroll-enabled .about-me-section,
+body.focus-scroll-enabled .skills-section,
+body.focus-scroll-enabled .projects-section,
+body.focus-scroll-enabled .contact-section {
+  width: 100%;
+}
+
+body.focus-scroll-enabled .about-me-panel,
+body.focus-scroll-enabled .skills-panel,
+body.focus-scroll-enabled .projects-panel,
+body.focus-scroll-enabled .contact-panel {
+  width: min(1312px, calc(100% - 48px));
+}
+
+body.focus-scroll-enabled .skills-panel {
+  display: flex;
+  min-height: min(660px, calc(100svh - 48px));
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 2.3vw, 32px);
+}
+
+body.focus-scroll-enabled .skills-heading {
+  margin-bottom: clamp(14px, 2vh, 22px);
+}
+
+body.focus-scroll-enabled .skills-stack-group {
+  padding: 18px 0;
+}
+
+body.focus-scroll-enabled .skills-learning-section {
+  margin-top: clamp(16px, 2vh, 24px);
+}
+
+body.focus-scroll-enabled .skills-learning-group {
+  padding: 12px 10px;
+}
+
+body.focus-scroll-enabled .skills-next {
+  gap: 16px;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+body.focus-scroll-enabled .projects-panel {
+  display: flex;
+  height: min(660px, calc(100svh - 48px));
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(16px, 2.3vw, 32px);
+}
+
+body.focus-scroll-enabled .projects-heading {
+  flex: 0 0 auto;
+  margin-bottom: clamp(12px, 1.8vh, 20px);
+}
+
+body.focus-scroll-enabled .project-card {
+  min-height: 0;
+  flex: 1 1 auto;
+  grid-template-rows: minmax(0, 1fr);
+}
+
+body.focus-scroll-enabled .project-card-copy {
+  min-height: 0;
+  padding: clamp(10px, 1.7vh, 18px) 0;
+}
+
+body.focus-scroll-enabled .project-card-title {
+  padding-bottom: 10px;
+}
+
+body.focus-scroll-enabled .project-card-description {
+  margin-top: 12px;
+}
+
+body.focus-scroll-enabled .project-card-tech {
+  margin-top: clamp(12px, 1.7vh, 18px);
+}
+
+body.focus-scroll-enabled .project-card-links {
+  margin-top: clamp(12px, 1.8vh, 20px);
+}
+
+body.focus-scroll-enabled .project-selector {
+  padding-top: clamp(12px, 2.4vh, 24px);
+}
+
+body.focus-scroll-enabled .about-me-panel,
+body.focus-scroll-enabled .skills-panel,
+body.focus-scroll-enabled .projects-panel,
+body.focus-scroll-enabled .contact-panel {
+  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease;
+}
+
+body.intro-pending #fixedBg {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0) scale(1.015);
+}
+
+body.intro-active #fixedBg {
+  animation: portfolio-background-reveal 420ms ease-out both;
+}
+
+body.intro-pending :is(#navbar, #hero) {
+  opacity: 0 !important;
+  transform: perspective(1200px) translate3d(0, -35px, 340px) scale(1.55) rotateX(16deg) rotateY(var(--intro-tilt, -4deg)) !important;
+  translate: none !important;
+  will-change: transform, opacity;
+}
+
+body.intro-active :is(#navbar, #hero) {
+  animation: portfolio-entry-drop 850ms cubic-bezier(0.22, 1, 0.36, 1) var(--intro-delay, 420ms) both;
+  translate: none !important;
+  will-change: transform, opacity;
+}
+
+@keyframes portfolio-background-reveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(1.015);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes portfolio-entry-drop {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, -35px, 340px) scale(1.55) rotateX(16deg) rotateY(var(--intro-tilt, -4deg));
+  }
+
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1) rotateX(0deg) rotateY(0deg);
+  }
+}
+
+.has-scroll-reveal .scroll-reveal {
+  opacity: 0;
+  translate: 0 18px;
+  transition:
+    opacity 650ms ease,
+    translate 650ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.has-scroll-reveal .scroll-reveal.is-revealed {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.footer-shell {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4rem;
+  border-radius: 40px 40px 0 0;
+  background-color: #000000;
+  box-shadow: 0 0 80px rgba(0, 0, 0, 0.95);
+}
+
+.footer-shell > footer {
+  width: 100%;
+}
+
+#bgOverlay {
+  position: absolute;
+  inset: 0;
+  background-color: #000000;
+  transition: opacity 75ms;
+}
+

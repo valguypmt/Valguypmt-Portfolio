@@ -23,9 +23,9 @@
       "toDark": "Switch to dark mode",
       "toLight": "Switch to light mode"
     },
-    "wallpaper": {
-      "play": "Play wallpaper video",
-      "pause": "Pause wallpaper video"
+    "performance": {
+      "enableLow": "Enable low performance mode",
+      "disableLow": "Disable low performance mode"
     },
     "scrollMode": {
       "toFocus": "Switch to focus scrolling",
@@ -35,7 +35,7 @@
       "play": "Play background music",
       "mute": "Mute background music",
       "unavailable": "Background music could not be played",
-      "volume": "OST music volume",
+      "volume": "Background music volume",
       "volumeLabel": "Background music volume",
       "credit": "Track credits"
     }

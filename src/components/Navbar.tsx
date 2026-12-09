@@ -1,20 +1,20 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { usePortfolio } from '../PortfolioContext';
 import useBackgroundMusic from './MusicControl';
-import { MusicIcon, ScrollModeIcon, ThemeIcon, WallpaperIcon } from './Icons';
+import { MusicIcon, PerformanceIcon, ScrollModeIcon, ThemeIcon } from './Icons';
 
 type NavbarProps = {
     activeSection: string;
     scrolled: boolean;
     theme: 'dark' | 'light';
     onThemeToggle: () => void;
-    wallpaperPlaying: boolean;
-    onWallpaperToggle: () => void;
+    lowPerformanceMode: boolean;
+    onLowPerformanceToggle: () => void;
     focusMode: boolean;
     onScrollModeToggle: () => void;
 };
 
-export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, wallpaperPlaying, onWallpaperToggle, focusMode, onScrollModeToggle }: NavbarProps) {
+export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, lowPerformanceMode, onLowPerformanceToggle, focusMode, onScrollModeToggle }: NavbarProps) {
     const { language, changeLanguage, t } = usePortfolio();
     const music = useBackgroundMusic();
     const musicWrapRef = useRef<HTMLDivElement | null>(null);
@@ -114,6 +114,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                         type="button"
                         aria-label={t(language === 'en' ? 'header.language.toVietnamese' : 'header.language.toEnglish')}
                         data-selected={language.toUpperCase()}
+                        title={t(language === 'en' ? 'header.language.toVietnamese' : 'header.language.toEnglish')}
                         onClick={() => changeLanguage(language === 'en' ? 'vi' : 'en')}
                     >
                         <span className="language-current">{language.toUpperCase()}</span>
@@ -124,19 +125,21 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                         aria-label={t(theme === 'light' ? 'header.theme.toDark' : 'header.theme.toLight')}
                         aria-pressed={theme === 'light'}
                         data-selected={theme}
+                        title={t(theme === 'light' ? 'header.theme.toDark' : 'header.theme.toLight')}
                         onClick={onThemeToggle}
                     >
                         <ThemeIcon />
                     </button>
                     <button
-                        className="header-control video-control"
+                        className="header-control performance-control"
                         type="button"
-                        aria-label={t(wallpaperPlaying ? 'header.wallpaper.pause' : 'header.wallpaper.play')}
-                        aria-pressed={wallpaperPlaying}
-                        data-selected={wallpaperPlaying ? 'video' : 'image'}
-                        onClick={onWallpaperToggle}
+                        aria-label={t(lowPerformanceMode ? 'header.performance.disableLow' : 'header.performance.enableLow')}
+                        aria-pressed={lowPerformanceMode}
+                        data-selected={lowPerformanceMode ? 'enabled' : 'disabled'}
+                        title={t(lowPerformanceMode ? 'header.performance.disableLow' : 'header.performance.enableLow')}
+                        onClick={onLowPerformanceToggle}
                     >
-                        <WallpaperIcon playing={wallpaperPlaying} />
+                        <PerformanceIcon lowPerformance={lowPerformanceMode} />
                     </button>
                     <button
                         className="header-control scroll-mode-control"
@@ -196,7 +199,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                 </div>
             </header>
             <audio ref={music.audioRef} preload="none" loop muted hidden>
-                <source src="/assets/OST.mp3" type="audio/mpeg" />
+                <source src="/assets/Backgroundmusic.mp3" type="audio/mpeg" />
             </audio>
         </>
     );

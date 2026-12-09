@@ -23,9 +23,9 @@
       "toDark": "Chuyển sang giao diện tối",
       "toLight": "Chuyển sang giao diện sáng"
     },
-    "wallpaper": {
-      "play": "Phát video nền",
-      "pause": "Tạm dừng video nền"
+    "performance": {
+      "enableLow": "Bật chế độ hiệu năng thấp",
+      "disableLow": "Tắt chế độ hiệu năng thấp"
     },
     "scrollMode": {
       "toFocus": "Chuyển sang cuộn tập trung",
@@ -189,7 +189,7 @@
     "socialLabel": "Liên kết mạng xã hội",
     "utilityLabel": "Điều hướng chân trang",
     "backToTop": "Lên đầu trang",
-    "siteSource": "Mã nguồn trang web",
+    "siteSource": "Mã nguồn trang",
     "social": {
       "github": {
         "name": "GitHub",

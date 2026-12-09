@@ -3,8 +3,8 @@ type ArrowIconProps = {
     diagonal?: boolean;
 };
 
-type ToggleIconProps = {
-    playing: boolean;
+type PerformanceIconProps = {
+    lowPerformance: boolean;
 };
 
 type MusicIconProps = {
@@ -72,14 +72,12 @@ export function ThemeIcon() {
     );
 }
 
-export function WallpaperIcon({ playing }: ToggleIconProps) {
-    return playing ? (
-        <svg className="wallpaper-icon wallpaper-icon-pause" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-            <path d="M8 5v14M16 5v14" />
-        </svg>
-    ) : (
-        <svg className="wallpaper-icon wallpaper-icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="none">
-            <path d="m8 5 12 7-12 7V5Z" />
+export function PerformanceIcon({ lowPerformance }: PerformanceIconProps) {
+    return (
+        <svg className="performance-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4.93 19.07a10 10 0 1 1 14.14 0" />
+            <path d={lowPerformance ? 'm12 13-4 2' : 'm12 13 4-5'} />
+            <circle cx="12" cy="13" r="1" />
         </svg>
     );
 }
