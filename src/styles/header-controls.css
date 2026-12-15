@@ -79,6 +79,10 @@ html.lenis.lenis-smooth {
   align-items: center;
 }
 
+.mobile-nav-toggle {
+  display: none;
+}
+
 .header-actions {
   gap: 6px;
 }

@@ -15,6 +15,10 @@
       "projects": "Projects",
       "contact": "Contact"
     },
+    "navigationMenu": {
+      "open": "Open navigation menu",
+      "close": "Close navigation menu"
+    },
     "language": {
       "toVietnamese": "Switch language to Vietnamese",
       "toEnglish": "Switch language to English"
@@ -71,7 +75,7 @@
     }
   },
   "journey": {
-    "timelineLabel": "Journey timeline, scroll horizontally for more milestones",
+    "timelineLabel": "Education timeline",
     "milestones": [
       {
         "year": "2014–2018",
@@ -177,7 +181,7 @@
       },
       "email": {
         "name": "Email",
-        "description": "valguypmt@gmail.com"
+        "description": "valguy.inbox@gmail.com"
       },
       "youtube": {
         "name": "YouTube",
@@ -204,6 +208,6 @@
         "description": "@ValguyYT"
       }
     },
-    "thankYou": "© 2026 Valguy. Licensed under MIT."
+    "license": "© 2026 Valguy. MIT License"
   }
 }

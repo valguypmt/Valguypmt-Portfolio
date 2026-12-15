@@ -6,7 +6,7 @@ const socialLinks = [
     { key: 'facebook', href: 'https://www.facebook.com/valguypmt', icon: 'facebook' },
     { key: 'discord', href: 'https://discord.com/users/892308773899739147', icon: 'discord' },
     { key: 'zalo', href: 'https://zalo.me/0911252707', icon: 'zalo' },
-    { key: 'email', href: 'mailto:valguypmt@gmail.com', icon: 'email' }
+    { key: 'email', href: 'mailto:valguy.inbox@gmail.com', icon: 'email' }
 ] as const;
 
 type SocialIconType = (typeof socialLinks)[number]['icon'];
@@ -52,7 +52,7 @@ export default function ContactCard() {
             .replace('{email}', email)
             .replace('{message}', message);
 
-        window.location.href = `mailto:valguypmt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        window.location.href = `mailto:valguy.inbox@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     };
 
     return (

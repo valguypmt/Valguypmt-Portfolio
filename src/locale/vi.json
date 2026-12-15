@@ -15,6 +15,10 @@
       "projects": "Dự án",
       "contact": "Liên hệ"
     },
+    "navigationMenu": {
+      "open": "Mở menu điều hướng",
+      "close": "Đóng menu điều hướng"
+    },
     "language": {
       "toVietnamese": "Chuyển ngôn ngữ sang tiếng Việt",
       "toEnglish": "Chuyển ngôn ngữ sang tiếng Anh"
@@ -71,7 +75,7 @@
     }
   },
   "journey": {
-    "timelineLabel": "Dòng thời gian hành trình, cuộn ngang để xem thêm các cột mốc",
+    "timelineLabel": "Dòng thời gian hành trình",
     "milestones": [
       {
         "year": "2014–2018",
@@ -177,7 +181,7 @@
       },
       "email": {
         "name": "Email",
-        "description": "valguypmt@gmail.com"
+        "description": "valguy.inbox@gmail.com"
       },
       "youtube": {
         "name": "YouTube",
@@ -204,6 +208,6 @@
         "description": "@ValguyYT"
       }
     },
-    "thankYou": "© 2026 Valguy. Licensed under MIT."
+    "license": "© 2026 Valguy. Giấy phép MIT"
   }
 }

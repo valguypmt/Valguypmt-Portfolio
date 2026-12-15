@@ -200,7 +200,7 @@ function Portfolio() {
                             <div className="site-footer footer-thanks">
                                 <div className="footer-bottom-row">
                                     <div className="footer-bottom-left">
-                                        <p>{t('footer.thankYou')}</p>
+                                        <p>{t('footer.license')}</p>
                                         <nav className="footer-social-links" aria-label={t('footer.socialLabel')}>
                                             {footerSocialLinks.map(({ key, href, Icon }) => (
                                                 <a
@@ -218,8 +218,14 @@ function Portfolio() {
                                         </nav>
                                     </div>
                                     <nav className="footer-utility-links" aria-label={t('footer.utilityLabel')}>
-                                        <a href="#hero">{t('footer.backToTop')}</a>
-                                        <a href="https://github.com/valguypmt/Valguypmt-Portfolio" target="_blank" rel="noopener noreferrer">
+                                        <a className="footer-back-to-top" href="#hero" aria-label={t('footer.backToTop')}>
+                                            <span>{t('footer.backToTop')}</span>
+                                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                                <path d="M12 19V5" />
+                                                <path d="m5 12 7-7 7 7" />
+                                            </svg>
+                                        </a>
+                                        <a className="footer-site-source" href="https://github.com/valguypmt/Valguypmt-Portfolio" target="_blank" rel="noopener noreferrer">
                                             {t('footer.siteSource')}
                                         </a>
                                     </nav>

@@ -17,11 +17,14 @@ type NavbarProps = {
 export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, lowPerformanceMode, onLowPerformanceToggle, focusMode, onScrollModeToggle }: NavbarProps) {
     const { language, changeLanguage, t } = usePortfolio();
     const music = useBackgroundMusic();
+    const headerRef = useRef<HTMLElement | null>(null);
     const musicWrapRef = useRef<HTMLDivElement | null>(null);
+    const mobileNavToggleRef = useRef<HTMLButtonElement | null>(null);
     const pressTimerRef = useRef<number>(0);
     const dismissTimerRef = useRef<number>(0);
     const suppressClickRef = useRef<boolean>(false);
     const [volumeOpen, setVolumeOpen] = useState(false);
+    const [mobileNavOpen, setMobileNavOpen] = useState(false);
     const [logoFailed, setLogoFailed] = useState(false);
 
     const openVolume = () => {
@@ -33,22 +36,30 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
     useEffect(() => {
         const handlePointerDown = (event: PointerEvent) => {
             if (!(event.target instanceof Node) || !musicWrapRef.current?.contains(event.target)) setVolumeOpen(false);
+            if (mobileNavOpen && (!(event.target instanceof Node) || !headerRef.current?.contains(event.target))) {
+                setMobileNavOpen(false);
+            }
         };
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape' && volumeOpen) {
-                setVolumeOpen(false);
-                musicWrapRef.current?.querySelector<HTMLButtonElement>('.music-control')?.focus();
+            if (event.key === 'Escape') {
+                if (volumeOpen) {
+                    setVolumeOpen(false);
+                    musicWrapRef.current?.querySelector<HTMLButtonElement>('.music-control')?.focus();
+                } else if (mobileNavOpen) {
+                    setMobileNavOpen(false);
+                    mobileNavToggleRef.current?.focus();
+                }
             }
         };
         document.addEventListener('pointerdown', handlePointerDown);
-        musicWrapRef.current?.addEventListener('keydown', handleKeyDown);
+        document.addEventListener('keydown', handleKeyDown);
         return () => {
             document.removeEventListener('pointerdown', handlePointerDown);
-            musicWrapRef.current?.removeEventListener('keydown', handleKeyDown);
+            document.removeEventListener('keydown', handleKeyDown);
             window.clearTimeout(pressTimerRef.current);
             window.clearTimeout(dismissTimerRef.current);
         };
-    }, [volumeOpen]);
+    }, [mobileNavOpen, volumeOpen]);
 
     const handleMusicPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
         if (event.pointerType !== 'touch') return;
@@ -79,7 +90,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
 
     return (
         <>
-            <header id="navbar" className={`site-header${scrolled ? ' is-scrolled' : ' at-top'}`}>
+            <header ref={headerRef} id="navbar" className={`site-header${scrolled ? ' is-scrolled' : ' at-top'}`}>
                 <a className="site-brand" href="#hero" aria-label={t('header.brandHomeLabel')}>
                     <span className="brand-logo" aria-hidden="true">
                         <span className="brand-logo-fallback">V</span>
@@ -100,9 +111,9 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                     </span>
                 </a>
 
-                <nav className="site-nav" aria-label={t('header.navigationLabel')}>
+                <nav id="mobile-site-nav" className={`site-nav${mobileNavOpen ? ' is-mobile-open' : ''}`} aria-label={t('header.navigationLabel')}>
                     {links.map(([id, label]) => (
-                        <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined}>
+                        <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined} onClick={() => setMobileNavOpen(false)}>
                             {t(label)}
                         </a>
                     ))}
@@ -197,6 +208,19 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                         </div>
                     </div>
                 </div>
+                <button
+                    ref={mobileNavToggleRef}
+                    className="mobile-nav-toggle"
+                    type="button"
+                    aria-label={t(mobileNavOpen ? 'header.navigationMenu.close' : 'header.navigationMenu.open')}
+                    aria-expanded={mobileNavOpen}
+                    aria-controls="mobile-site-nav"
+                    onClick={() => setMobileNavOpen(open => !open)}
+                >
+                    <span />
+                    <span />
+                    <span />
+                </button>
                 <div className="nav-scroll-progress" aria-hidden="true">
                     <span />
                 </div>

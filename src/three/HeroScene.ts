@@ -107,8 +107,8 @@ const CONFIG = {
 
   tiers: {
     desktop: { dprCap: 1.75, field: 520, spikes: true, haze: true, fill: 0.85, decor: 14, sizeMul: 1 },
-    tablet: { dprCap: 1.5, field: 300, spikes: true, haze: true, fill: 0.75, decor: 9, sizeMul: 1 },
-    mobile: { dprCap: 1.25, field: 170, spikes: false, haze: false, fill: 0.65, decor: 5, sizeMul: 1.14 },
+    tablet: { dprCap: 1.5, field: 300, spikes: true, haze: true, fill: 0.84, decor: 9, sizeMul: 1 },
+    mobile: { dprCap: 1.25, field: 170, spikes: false, haze: false, fill: 1.08, decor: 5, sizeMul: 1.14 },
   },
 
   quality: { warmupFrames: 20, sampleFrames: 60, frameMs: 22, dprStep: 0.25, recheckMs: 2000 },
@@ -614,8 +614,9 @@ let active: { host: HTMLElement; destroy: () => void } | null = null
 
 function pickTier(): Tier {
   const w = window.innerWidth
+  const isTouchTablet = w <= 1366 && window.matchMedia("(pointer: coarse)").matches
   if (w < 768) return "mobile"
-  if (w < 1100) return "tablet"
+  if (w < 1100 || isTouchTablet) return "tablet"
   return "desktop"
 }
 
@@ -978,7 +979,9 @@ export function initHeroThree(host: HTMLElement): HeroThree | null {
   }
 
   const applyComposition = () => {
-    root.position.set(0, 0, 0)
+    const scale = tierName === "mobile" ? 1.12 : tierName === "tablet" ? 1.05 : 1
+    root.position.set(0, tierName === "mobile" ? 0.08 : 0, 0)
+    root.scale.setScalar(scale)
   }
 
   const applySize = () => {
