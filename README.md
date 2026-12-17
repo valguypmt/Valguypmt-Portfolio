@@ -1,13 +1,12 @@
 # Valguy's Portfolio
 
-My personal portfolio website, featuring information about me, my journey, projects, and ways to get in touch!
+My personal portfolio website, featuring information about me, my projects, and ways to get in touch!
 
 
 ## Features
 
 - Responsive portfolio with Home, About and Journey, Skills, Projects, and Contact sections.
 - English and Vietnamese translations, Dark and light themes.
-- Skills overview with technology groups, current learning, and future direction.
 - Dynamic Three.js hero scene paired with ambient 3D geometry that animates into view on scroll.
 - Live wallpaper and background music toggle and control.
 - Low performance mode that pauses the live wallpaper and disables all Three.js scenes.
@@ -58,7 +57,7 @@ My personal portfolio website, featuring information about me, my journey, proje
     │   ├── MusicControl.ts                 # Background music controls
     │   ├── Navbar.tsx                      # Navigation bar
     │   ├── AmbientShapes.tsx               # Lazy-loaded ambient Three.js shapes
-    │   ├── Skill.tsx                       # Skills, technologies, and future plans
+    │   ├── Skill.tsx                       # Skills, technologies, and future plans (currently inaccessible)
     │   └── projects/
     │       ├── Projects.tsx                # Showcase, project card, and selector
     │       ├── backup.tsx                  # Simple Auto Backup project content
@@ -72,7 +71,7 @@ My personal portfolio website, featuring information about me, my journey, proje
     ├── styles/
     │   ├── index.css                       # Ordered stylesheet entry point
     │   ├── widgets.css                     # Lookup and utility styles
-    │   ├── sections.css                    # About, skills, projects, and contact
+    │   ├── sections.css                    # About, projects, and contact
     │   ├── layout.css                      # Global layout and scroll behavior
     │   ├── hero.css                        # Hero and background styles
     │   ├── footer.css                      # Footer and utility components
