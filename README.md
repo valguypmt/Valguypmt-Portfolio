@@ -5,7 +5,7 @@ My personal portfolio website, featuring information about me, my projects, and 
 
 ## Features
 
-- Responsive portfolio with Home, About and Journey, Skills, Projects, and Contact sections.
+- Responsive portfolio with Hero, About me, Projects, and Contact sections.
 - English and Vietnamese translations, Dark and light themes.
 - Dynamic Three.js hero scene paired with ambient 3D geometry that animates into view on scroll.
 - Live wallpaper and background music toggle and control.
