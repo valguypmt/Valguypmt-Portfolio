@@ -12,9 +12,10 @@ type NavbarProps = {
     onLowPerformanceToggle: () => void;
     focusMode: boolean;
     onScrollModeToggle: () => void;
+    showSkillsSection: boolean;
 };
 
-export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, lowPerformanceMode, onLowPerformanceToggle, focusMode, onScrollModeToggle }: NavbarProps) {
+export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, lowPerformanceMode, onLowPerformanceToggle, focusMode, onScrollModeToggle, showSkillsSection }: NavbarProps) {
     const { language, changeLanguage, t } = usePortfolio();
     const music = useBackgroundMusic();
     const headerRef = useRef<HTMLElement | null>(null);
@@ -87,6 +88,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
         ['projects', 'header.navigation.projects'],
         ['contact', 'header.navigation.contact']
     ] as const;
+    const visibleLinks = links.filter(([id]) => showSkillsSection || id !== 'skills');
 
     return (
         <>
@@ -112,7 +114,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                 </a>
 
                 <nav id="mobile-site-nav" className={`site-nav${mobileNavOpen ? ' is-mobile-open' : ''}`} aria-label={t('header.navigationLabel')}>
-                    {links.map(([id, label]) => (
+                    {visibleLinks.map(([id, label]) => (
                         <a key={id} href={`#${id}`} aria-current={activeSection === id ? 'location' : undefined} onClick={() => setMobileNavOpen(false)}>
                             {t(label)}
                         </a>

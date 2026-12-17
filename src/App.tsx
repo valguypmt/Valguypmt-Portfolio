@@ -13,6 +13,8 @@ import ProjectsSection from './components/projects/Projects';
 import AmbientShapes from './components/AmbientShapes';
 import SkillsSection from './components/Skill';
 
+const SHOW_SKILLS_SECTION = false;
+
 const footerSocialLinks = [
     { key: 'github', href: 'https://github.com/valguypmt', Icon: GitHubIcon },
     { key: 'linkedin', href: 'https://www.linkedin.com/in/valguy-pmt-a09b56452/', Icon: LinkedInIcon },
@@ -185,12 +187,13 @@ function Portfolio() {
                 onLowPerformanceToggle={() => setLowPerformanceMode(mode => !mode)}
                 focusMode={focusMode}
                 onScrollModeToggle={toggleScrollMode}
+                showSkillsSection={SHOW_SKILLS_SECTION}
             />
 
             <main>
                 <HeroSection threeEnabled={!lowPerformanceMode} />
                 <AboutCard />
-                <SkillsSection />
+                {SHOW_SKILLS_SECTION && <SkillsSection />}
                 <ProjectsSection />
 
                 <div className="contact-footer-stage">
