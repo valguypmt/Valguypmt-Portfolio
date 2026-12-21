@@ -575,7 +575,6 @@ body.light-theme .projects-panel {
   color: var(--text-white);
   box-shadow: 0 18px 48px rgba(0, 0, 0, 0.24);
   transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease;
-  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 300ms ease, box-shadow 300ms ease;
 }
 
 .contact-section {

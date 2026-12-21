@@ -29,16 +29,14 @@ function Portfolio() {
     const focusScrollEnabled = focusMode && !lowPerformanceMode;
     const wallpaperPlaying = !lowPerformanceMode;
     const [wallpaperReady, setWallpaperReady] = useState(false);
-    const [heroSceneReady, setHeroSceneReady] = useState(false);
     const [criticalAssetsReady, setCriticalAssetsReady] = useState(false);
     const [animationsEnabled, setAnimationsEnabled] = useState(false);
     const [activeSection, setActiveSection] = useState('hero');
     const [scrolled, setScrolled] = useState(false);
     const headerVideoRef = useRef<HTMLVideoElement | null>(null);
     const bgOverlayRef = useRef<HTMLDivElement | null>(null);
-    const handleHeroSceneReady = useCallback(() => setHeroSceneReady(true), []);
     const handleIntroComplete = useCallback(() => setAnimationsEnabled(true), []);
-    const assetsReady = wallpaperReady && heroSceneReady && criticalAssetsReady;
+    const assetsReady = wallpaperReady && criticalAssetsReady;
     useEffect(() => {
         document.body.classList.toggle('light-theme', theme === 'light');
         document.documentElement.dataset.theme = theme;
@@ -51,7 +49,7 @@ function Portfolio() {
         const assetTimeout = window.setTimeout(() => {
             console.warn('Critical startup assets did not finish loading in time; continuing with available fallbacks.');
             if (active) setCriticalAssetsReady(true);
-        }, 12000);
+        }, 3000);
         const images = Array.from(document.querySelectorAll<HTMLImageElement>('#navbar img, #hero img'));
         const waitForImage = (image: HTMLImageElement) => new Promise<void>(resolve => {
             const finish = () => {
@@ -106,6 +104,7 @@ function Portfolio() {
         video.autoplay = wallpaperPlaying && !document.body.classList.contains('site-intro-active');
         video.dataset.theme = theme;
         video.poster = posterUrl;
+        setWallpaperReady(false);
 
         let ready = false;
         let readyTimeout = 0;
@@ -134,21 +133,14 @@ function Portfolio() {
         readyTimeout = window.setTimeout(() => {
             if (ready) return;
             console.warn('The header background did not become ready in time; continuing with the available fallback.');
-            loadPosterFallback();
-            if (ready) return;
-            readyTimeout = window.setTimeout(() => {
-                if (ready) return;
-                console.warn('The static header background is still unavailable; continuing without it.');
-                markWallpaperReady();
-            }, 3000);
-        }, 10000);
+            markWallpaperReady();
+        }, 3000);
 
+        loadPosterFallback();
         if (!wallpaperPlaying || !source) {
             video.pause();
             video.removeAttribute('src');
             video.load();
-            setWallpaperReady(false);
-            loadPosterFallback();
             return () => {
                 window.clearTimeout(readyTimeout);
                 if (posterImage) {
@@ -158,7 +150,6 @@ function Portfolio() {
             };
         }
 
-        setWallpaperReady(false);
         source.type = theme === 'dark' ? 'video/webm' : 'video/mp4';
         source.src = theme === 'dark' ? '/assets/videos/header-dark.webm' : '/assets/videos/header-light.mp4';
 
@@ -311,7 +302,7 @@ function Portfolio() {
             />
 
             <main>
-                <HeroSection threeEnabled={!lowPerformanceMode} onSceneReady={handleHeroSceneReady} />
+                <HeroSection threeEnabled={!lowPerformanceMode} />
                 <AboutCard animationsEnabled={animationsEnabled} />
                 {SHOW_SKILLS_SECTION && <SkillsSection />}
                 <ProjectsSection />

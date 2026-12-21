@@ -169,7 +169,8 @@
       "submit": "Send message",
       "sending": "Sending...",
       "success": "Thanks for your message! I’ll get back to you soon.",
-      "error": "Could not send your message. Please try again or email me directly."
+      "error": "Could not send your message. Please try again or email me directly.",
+      "configurationError": "The email form is not configured yet. Please email me directly."
     },
     "social": {
       "facebook": {
@@ -186,9 +187,7 @@
       },
       "email": {
         "name": "Email",
-        "description": "valguypmt@gmail.com",
-        "copied": "Copied!",
-        "copyFailed": "Could not copy"
+        "description": "valguypmt@gmail.com"
       },
       "youtube": {
         "name": "YouTube",

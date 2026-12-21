@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const MIN_LOADING_TIME_MS = 1000;
+const MAX_LOADING_TIME_MS = 3000;
 const INTRO_EXIT_DURATION_MS = 260;
 const INTRO_ANIMATION_DURATION_MS = 1450;
 
@@ -28,14 +29,16 @@ export default function HeroReveal({ assetsReady, onComplete }: { assetsReady: b
 
     useEffect(() => {
         if (!showIntro) return undefined;
-        if (!assetsReady) {
-            setIsExiting(false);
-            return undefined;
-        }
 
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const minimumDisplayTime = reducedMotion ? 0 : MIN_LOADING_TIME_MS;
-        const remainingTime = Math.max(0, minimumDisplayTime - (performance.now() - introStartedAtRef.current));
+        const now = performance.now();
+        const elapsedTime = now - introStartedAtRef.current;
+        const latestExitStart = MAX_LOADING_TIME_MS - (reducedMotion ? 0 : INTRO_EXIT_DURATION_MS);
+        const exitAt = assetsReady
+            ? Math.min(Math.max(minimumDisplayTime, elapsedTime), latestExitStart)
+            : latestExitStart;
+        const remainingTime = Math.max(0, exitAt - elapsedTime);
         let removeIntroTimer = 0;
         const exitTimer = window.setTimeout(() => {
             const finishIntro = () => {
@@ -45,7 +48,7 @@ export default function HeroReveal({ assetsReady, onComplete }: { assetsReady: b
                     body.classList.remove('site-intro-active', 'intro-pending');
                     if (!reducedMotion) {
                         document.querySelectorAll<HTMLElement>('#navbar, #hero').forEach((target, index) => {
-                            target.style.setProperty('--intro-delay', `${420 + index * 90}ms`);
+                            target.style.setProperty('--intro-delay', `${index * 90}ms`);
                             target.style.setProperty('--intro-tilt', index % 2 === 0 ? '-4deg' : '4deg');
                         });
                         body.classList.add('intro-active');
@@ -68,7 +71,8 @@ export default function HeroReveal({ assetsReady, onComplete }: { assetsReady: b
             }
 
             setIsExiting(true);
-            removeIntroTimer = window.setTimeout(finishIntro, INTRO_EXIT_DURATION_MS);
+            const remainingLoadingTime = Math.max(0, MAX_LOADING_TIME_MS - (performance.now() - introStartedAtRef.current));
+            removeIntroTimer = window.setTimeout(finishIntro, Math.min(INTRO_EXIT_DURATION_MS, remainingLoadingTime));
         }, remainingTime);
 
         return () => {

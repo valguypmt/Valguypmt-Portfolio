@@ -10,7 +10,7 @@ My personal portfolio website, featuring information about me, my projects, and 
 - Background music toggle, control and credits.
 - Low-performance mode disables the live wallpaper, Three.js scenes, Lenis, the custom cursor, and focus scrolling, with an on-screen status pill.
 - Loading screen, staged entrance animation, fade-and-rise reveals, with optional focus scrolling.
-- Contact form email delivery through the `emailjs` SMTP client and a Vercel serverless function.
+- Contact form sends messages through EmailJS; the email link remains available as a fallback.
 
 ## Built With
 
@@ -23,9 +23,9 @@ My personal portfolio website, featuring information about me, my projects, and 
 
 - [Lenis](https://lenis.darkroom.engineering/) for smooth scrolling.
 - [simple-icons](https://simpleicons.org/) for brand icons.
-- [emailjs](https://www.npmjs.com/package/emailjs) for SMTP email delivery.
+- [EmailJS](https://www.emailjs.com/) for contact form delivery.
 - [Node.js](https://nodejs.org/) 22.13.0 or later and npm.
-- [Vercel](https://vercel.com/) for hosting and the contact form serverless function.
+- [Vercel](https://vercel.com/) for hosting.
 - [CodePen](https://codepen.io/kumarsidharth/pen/VBBbJW) for loading screen inspiration.
 
 ## Project Structure
@@ -33,8 +33,7 @@ My personal portfolio website, featuring information about me, my projects, and 
 ```text
 .
 ├── .gitignore
-├── .env.example                            # SMTP environment variable template
-├── api/contact.mjs                         # Vercel contact email function
+├── mail.html                               # EmailJS message template body
 ├── index.html                              # HTML document shell
 ├── LICENSE.md
 ├── package.json                            # Dependencies and scripts
@@ -106,7 +105,7 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. This runs the portfolio frontend; the contact form API is served separately by Vercel Functions.
+Set the EmailJS service ID, template ID, and public key in the ignored `.env.local` file before starting Vite.
 
 Run the TypeScript check and create a production build with:
 
@@ -115,16 +114,10 @@ npm run typecheck
 npm run build
 ```
 
-### Test Contact Form Email Locally
+### Configure Contact Form
 
-The contact form requires an SMTP account. Copy `.env.example` to `.env.local` and set `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, and `CONTACT_TO_EMAIL`. `SMTP_FROM` must be an address your provider allows you to send from. For Gmail, use an app password rather than your regular account password.
+Create an EmailJS email service and template. Use [mail.html](./mail.html) as the template body. Set the template's **To Email** to your inbox, **Reply-To** to `{{reply_to}}`, and **Subject** to `{{subject}}`. The body uses `{{from_name}}`, `{{from_email}}`, `{{subject}}`, and `{{message}}`. Keep the recipient fixed in the EmailJS template rather than accepting a recipient from the browser.
 
-Run the frontend and API together with the Vercel CLI:
+Set `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` in `.env.local` for local testing and in the Vercel project's environment variables for deployment. Redeploy after changing Vercel variables. Restrict allowed origins in EmailJS to your website domains.
 
-```bash
-npx vercel dev
-```
-
-Use the local URL printed by Vercel to test the form. Submissions are delivered to `CONTACT_TO_EMAIL`; the visitor's address is set as the reply-to. Check your inbox and spam folder.
-
-For production, add the same environment variables in the Vercel project settings before deploying. Keep `.env.local` and SMTP credentials private; never expose them through `VITE_*` variables.
+The EmailJS public key is intended for browser use. Do not add a private key or SMTP password to `VITE_` variables.

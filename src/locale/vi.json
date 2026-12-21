@@ -168,8 +168,9 @@
       "messagePlaceholder": "Viết tin nhắn tại đây...",
       "submit": "Gửi tin nhắn",
       "sending": "Đang gửi...",
-      "success": "Mình đã nhận được tin nhắn và sẽ phản hồi sớm nhaaa!",
-      "error": "Không thể gửi tin nhắn lúc này. Bạn vui lòng thử lại hoặc gửi email trực tiếp cho mình nhé."
+      "success": "Mình đã nhận được tin nhắn và sẽ phản hồi sớm nhất có thể!",
+      "error": "Không thể gửi tin nhắn lúc này. Bạn vui lòng thử lại hoặc gửi email trực tiếp cho mình nhé.",
+      "configurationError": "Biểu mẫu email chưa được cấu hình. Bạn có thể gửi email trực tiếp cho mình nhé."
     },
     "social": {
       "facebook": {
@@ -186,9 +187,7 @@
       },
       "email": {
         "name": "Email",
-        "description": "valguypmt@gmail.com",
-        "copied": "Đã sao chép!",
-        "copyFailed": "Không thể sao chép"
+        "description": "valguypmt@gmail.com"
       },
       "youtube": {
         "name": "YouTube",
