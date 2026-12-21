@@ -8,8 +8,8 @@ My personal portfolio website, featuring information about me, my projects, and 
 - English and Vietnamese translations, Dark and light themes.
 - Dynamic Three.js hero scene paired with animated ambient 3D geometries
 - Background music toggle, control and credits.
-- Low-performance mode that pauses the live wallpaper, disables all Three.js scenes, and turns off Lenis smooth-scrolling effects.
-- Loading screen, custom cursor, staged entrance animation, fade-and-rise reveals, and optional focus scrolling mode.
+- Low-performance mode disables the live wallpaper, Three.js scenes, Lenis, the custom cursor, and focus scrolling, with an on-screen status pill.
+- Loading screen, staged entrance animation, fade-and-rise reveals, with optional focus scrolling.
 - Contact form email delivery through the `emailjs` SMTP client and a Vercel serverless function.
 
 ## Built With
@@ -37,8 +37,6 @@ My personal portfolio website, featuring information about me, my projects, and 
 ├── api/contact.mjs                         # Vercel contact email function
 ├── index.html                              # HTML document shell
 ├── LICENSE.md
-├── loading/
-│   └── css.css                              # Loading screen overlay and text animation
 ├── package.json                            # Dependencies and scripts
 ├── package-lock.json                       # Locked dependency versions
 ├── README.md                               # Project overview and setup
@@ -84,6 +82,7 @@ My personal portfolio website, featuring information about me, my projects, and 
     │   ├── hero.css                        # Hero and background styles
     │   ├── footer.css                      # Footer and utility components
     │   ├── header-controls.css             # Header and controls
+    │   ├── loading.css                     # Loading overlay and text animation
     │   ├── theme.css                       # Light and dark themes
     │   └── responsive.css                  # Responsive and motion preferences
     ├── three/
