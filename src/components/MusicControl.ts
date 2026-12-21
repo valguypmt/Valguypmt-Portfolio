@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { usePortfolio } from '../PortfolioContext';
 
 const FADE_DURATION = 700;
+const DEFAULT_MUSIC_VOLUME = 0.3;
 
 type BackgroundMusicControls = {
     audioRef: RefObject<HTMLAudioElement | null>;
@@ -19,8 +20,8 @@ export default function useBackgroundMusic(): BackgroundMusicControls {
     const enabledRef = useRef<boolean>(false);
     const requestIdRef = useRef<number>(0);
     const frameRef = useRef<number>(0);
-    const targetVolumeRef = useRef<number>(1);
-    const [volume, setVolume] = useState(100);
+    const targetVolumeRef = useRef<number>(DEFAULT_MUSIC_VOLUME);
+    const [volume, setVolume] = useState(DEFAULT_MUSIC_VOLUME * 100);
     const [playing, setPlaying] = useState(false);
     const [unavailable, setUnavailable] = useState(false);
 

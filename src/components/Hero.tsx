@@ -2,7 +2,9 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import { usePortfolio } from '../PortfolioContext';
 import { ArrowIcon } from './Icons';
 
-export default function HeroSection({ threeEnabled }: { threeEnabled: boolean }) {
+const HERO_SCENE_READY_TIMEOUT_MS = 12000;
+
+export default function HeroSection({ threeEnabled, onSceneReady }: { threeEnabled: boolean; onSceneReady: () => void }) {
     const { t } = usePortfolio();
     const visualRef = useRef<HTMLDivElement | null>(null);
     const fallbackRef = useRef<HTMLDivElement | null>(null);
@@ -10,13 +12,31 @@ export default function HeroSection({ threeEnabled }: { threeEnabled: boolean })
 
     useEffect(() => {
         const host = visualRef.current;
-        if (!host || !threeEnabled) {
+        if (!host) {
+            console.warn('The hero visual host is unavailable; continuing with the fallback visual.');
+            onSceneReady();
+            return undefined;
+        }
+        if (!threeEnabled) {
             setSceneReady(false);
+            onSceneReady();
             return undefined;
         }
 
         let active = true;
+        let readinessReported = false;
         let scene: { destroy: () => void } | null = null;
+        const reportReady = () => {
+            if (readinessReported) return;
+            readinessReported = true;
+            window.clearTimeout(readyTimeout);
+            onSceneReady();
+        };
+        const readyTimeout = window.setTimeout(() => {
+            if (readinessReported) return;
+            console.warn('The hero scene did not become ready in time; continuing with the CSS fallback.');
+            reportReady();
+        }, HERO_SCENE_READY_TIMEOUT_MS);
         void import('../three/HeroScene').then(({ initHeroThree }) => {
             if (!active) return;
             try {
@@ -27,17 +47,20 @@ export default function HeroSection({ threeEnabled }: { threeEnabled: boolean })
 
             if (scene) setSceneReady(true);
             else console.warn('WebGL is unavailable; showing the CSS hero fallback.');
+            reportReady();
         }).catch(error => {
             if (!active) return;
             console.error('Could not load the hero Three.js scene:', error);
             console.warn('Showing the CSS hero fallback.');
+            reportReady();
         });
 
         return () => {
             active = false;
+            window.clearTimeout(readyTimeout);
             scene?.destroy();
         };
-    }, [threeEnabled]);
+    }, [onSceneReady, threeEnabled]);
 
     const moveFallback = (event: PointerEvent<HTMLDivElement>) => {
         if (sceneReady || !fallbackRef.current || !visualRef.current) return;

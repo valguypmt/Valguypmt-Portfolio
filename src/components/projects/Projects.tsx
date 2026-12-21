@@ -185,12 +185,12 @@ function ProjectCard({ project, selector }: ProjectCardProps) {
                         ))}
                     </div>
                     <div className="project-card-links" role="group" aria-label={messages.projects.linksLabel}>
-                        <a className="project-card-link project-card-link-repository" href={displayedProject.repository} target="_blank" rel="noopener noreferrer">
+                        <a className="project-card-link hero-button project-card-link-repository" href={displayedProject.repository} target="_blank" rel="noopener noreferrer">
                             <GitHubIcon />
                             <span>{t('projects.viewRepository')}</span>
                         </a>
                         {displayedProject.deployment && (
-                            <a className="project-card-link project-card-link-deployment" href={displayedProject.deployment} target="_blank" rel="noopener noreferrer">
+                            <a className="project-card-link hero-button project-card-link-deployment" href={displayedProject.deployment} target="_blank" rel="noopener noreferrer">
                                 <GlobeIcon />
                                 <span>{t('projects.viewDeployment')}</span>
                             </a>

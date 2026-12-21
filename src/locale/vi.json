@@ -29,7 +29,8 @@
     },
     "performance": {
       "enableLow": "Bật chế độ hiệu năng thấp",
-      "disableLow": "Tắt chế độ hiệu năng thấp"
+      "disableLow": "Tắt chế độ hiệu năng thấp",
+      "activeLabel": "Đã bật chế độ hiệu năng thấp"
     },
     "scrollMode": {
       "toFocus": "Chuyển sang cuộn tập trung",
@@ -41,6 +42,8 @@
       "unavailable": "Không thể phát nhạc nền",
       "volume": "Âm lượng nhạc nền",
       "volumeLabel": "Âm lượng nhạc nền",
+      "showVolume": "Mở bảng âm lượng",
+      "hideVolume": "Đóng bảng âm lượng",
       "credit": "Thông tin nhạc nền"
     }
   },
@@ -51,7 +54,7 @@
     "name": "Valguy !",
     "tagline": "Học hỏi công nghệ | Khám phá hệ thống | Xây dựng sản phẩm",
     "explore": "Các dự án cá nhân",
-    "contact": "Liên hệ với mình!"
+    "contact": "Liên hệ với mình nà!"
   },
   "about": {
     "eyebrow": "GIỚI THIỆU VỀ MÌNH",
@@ -151,9 +154,9 @@
   },
   "contact": {
     "title": "LIÊN HỆ VỚI MÌNH",
-    "intro": "Bạn có câu hỏi hoặc muốn hợp tác? Hãy gửi tin nhắn hoặc kết nối với mình nhé!",
-    "socialLabel": "Tìm mình trên mạng",
-    "socialHeading": "KẾT NỐI THÊM VỚI MÌNH",
+    "intro": "Bạn có câu hỏi hoặc muốn làm việc cùng nhau? Hãy gửi tin nhắn hoặc kết nối với mình nhé!",
+    "socialLabel": "Tìm mình trên Internet",
+    "socialHeading": "KẾT NỐI THÊM BẰNG CÁCH KHÁC",
     "form": {
       "name": "Họ tên",
       "namePlaceholder": "Tên của bạn",
@@ -164,7 +167,9 @@
       "message": "Tin nhắn",
       "messagePlaceholder": "Viết tin nhắn tại đây...",
       "submit": "Gửi tin nhắn",
-      "emailTemplate": "Họ tên: {name}\nEmail: {email}\n\n{message}"
+      "sending": "Đang gửi...",
+      "success": "Mình đã nhận được tin nhắn và sẽ phản hồi sớm nhaaa!",
+      "error": "Không thể gửi tin nhắn lúc này. Bạn vui lòng thử lại hoặc gửi email trực tiếp cho mình nhé."
     },
     "social": {
       "facebook": {
@@ -181,7 +186,9 @@
       },
       "email": {
         "name": "Email",
-        "description": "valguypmt@gmail.com"
+        "description": "valguypmt@gmail.com",
+        "copied": "Đã sao chép!",
+        "copyFailed": "Không thể sao chép"
       },
       "youtube": {
         "name": "YouTube",

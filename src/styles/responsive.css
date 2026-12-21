@@ -119,6 +119,18 @@
     width: 34px;
     height: 34px;
   }
+
+  .header-actions .music-volume-toggle {
+    width: 24px;
+  }
+
+  .header-actions .music-control-wrap {
+    height: 36px;
+  }
+
+  .header-actions .music-control-wrap .header-control {
+    height: 34px;
+  }
 }
 
 @media (max-width: 760px) {
@@ -235,6 +247,33 @@
 
   .header-actions .language-control {
     width: 32px;
+  }
+
+  .header-actions .music-volume-toggle {
+    width: 13px;
+  }
+
+  .header-actions .music-control-wrap {
+    width: 46px;
+    height: 32px;
+  }
+
+  .header-actions .music-control-wrap .header-control {
+    height: 30px;
+  }
+
+  .header-actions .music-control-wrap .music-control {
+    width: 31px;
+  }
+
+  .header-actions .music-control svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .header-actions .music-volume-toggle-icon {
+    width: 10px;
+    height: 10px;
   }
 
   body.light-theme .mobile-nav-toggle {
@@ -488,6 +527,14 @@
     transition: none;
   }
 
+  .hero-button,
+  .hero-button::after,
+  .contact-field-control,
+  .contact-field-control::after,
+  .contact-social-link::after {
+    transition: none;
+  }
+
   .contact-field input,
   .contact-field textarea,
   .contact-social-link,
@@ -514,7 +561,10 @@
   .project-selector-button:hover,
   .project-selector-button.is-active,
   .project-selector-control:hover,
-  .project-card-link:hover {
+  .project-card-link:hover,
+  .hero-button:hover,
+  .contact-social-link:hover,
+  .contact-submit:hover {
     transform: none;
   }
 
@@ -548,6 +598,33 @@
 
   .header-actions .language-control {
     width: 29px;
+  }
+
+  .header-actions .music-volume-toggle {
+    width: 14px;
+  }
+
+  .header-actions .music-control-wrap {
+    width: 44px;
+    height: 30px;
+  }
+
+  .header-actions .music-control-wrap .header-control {
+    height: 28px;
+  }
+
+  .header-actions .music-control-wrap .music-control {
+    width: 28px;
+  }
+
+  .header-actions .music-control svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .header-actions .music-volume-toggle-icon {
+    width: 9px;
+    height: 9px;
   }
 
   .mobile-nav-toggle {
@@ -678,7 +755,8 @@ body.light-theme {
   --custom-cursor-click-fill: rgba(0, 0, 0, 0.4);
 }
 
-@media (hover: hover) and (pointer: fine) {
+
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
   body.has-custom-cursor,
   body.has-custom-cursor * {
     cursor: none !important;

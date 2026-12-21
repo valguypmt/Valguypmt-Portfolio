@@ -29,7 +29,8 @@
     },
     "performance": {
       "enableLow": "Enable low performance mode",
-      "disableLow": "Disable low performance mode"
+      "disableLow": "Disable low performance mode",
+      "activeLabel": "Low performance mode enabled"
     },
     "scrollMode": {
       "toFocus": "Switch to focus scrolling",
@@ -41,6 +42,8 @@
       "unavailable": "Background music could not be played",
       "volume": "Background music volume",
       "volumeLabel": "Background music volume",
+      "showVolume": "Show volume controls",
+      "hideVolume": "Hide volume controls",
       "credit": "Track credits"
     }
   },
@@ -164,7 +167,9 @@
       "message": "Message",
       "messagePlaceholder": "Write your message here...",
       "submit": "Send message",
-      "emailTemplate": "Name: {name}\nEmail: {email}\n\n{message}"
+      "sending": "Sending...",
+      "success": "Thanks for your message! I’ll get back to you soon.",
+      "error": "Could not send your message. Please try again or email me directly."
     },
     "social": {
       "facebook": {
@@ -181,7 +186,9 @@
       },
       "email": {
         "name": "Email",
-        "description": "valguypmt@gmail.com"
+        "description": "valguypmt@gmail.com",
+        "copied": "Copied!",
+        "copyFailed": "Could not copy"
       },
       "youtube": {
         "name": "YouTube",

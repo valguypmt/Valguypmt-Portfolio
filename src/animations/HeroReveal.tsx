@@ -1,42 +1,87 @@
-import { useLayoutEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-export default function HeroReveal() {
+const MIN_LOADING_TIME_MS = 1000;
+const INTRO_EXIT_DURATION_MS = 260;
+const INTRO_ANIMATION_DURATION_MS = 1450;
+
+export default function HeroReveal({ assetsReady, onComplete }: { assetsReady: boolean; onComplete: () => void }) {
+    const [showIntro, setShowIntro] = useState(true);
+    const [isExiting, setIsExiting] = useState(false);
+    const introStartedAtRef = useRef(0);
+    const introAnimationTimerRef = useRef(0);
+
     useLayoutEffect(() => {
-        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-
         const body = document.body;
-        const targets = document.querySelectorAll<HTMLElement>('#navbar, #hero');
+        introStartedAtRef.current = performance.now();
+        body.classList.add('site-intro-active');
         body.classList.add('intro-pending');
-        let startFrame = 0;
-        let finishTimer = 0;
 
-        const clearIntroStyles = () => {
-            targets.forEach(target => {
+        return () => {
+            window.clearTimeout(introAnimationTimerRef.current);
+            body.classList.remove('intro-pending', 'intro-active', 'site-intro-active');
+            document.querySelectorAll<HTMLElement>('#navbar, #hero').forEach(target => {
                 target.style.removeProperty('--intro-delay');
                 target.style.removeProperty('--intro-tilt');
             });
         };
-
-        startFrame = requestAnimationFrame(() => {
-            targets.forEach((target, index) => {
-                target.style.setProperty('--intro-delay', `${420 + index * 90}ms`);
-                target.style.setProperty('--intro-tilt', index % 2 === 0 ? '-4deg' : '4deg');
-            });
-            body.classList.remove('intro-pending');
-            body.classList.add('intro-active');
-            finishTimer = window.setTimeout(() => {
-                body.classList.remove('intro-active');
-                clearIntroStyles();
-            }, 1450);
-        });
-
-        return () => {
-            cancelAnimationFrame(startFrame);
-            window.clearTimeout(finishTimer);
-            body.classList.remove('intro-pending', 'intro-active');
-            clearIntroStyles();
-        };
     }, []);
 
-    return null;
+    useEffect(() => {
+        if (!showIntro) return undefined;
+        if (!assetsReady) {
+            setIsExiting(false);
+            return undefined;
+        }
+
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const minimumDisplayTime = reducedMotion ? 0 : MIN_LOADING_TIME_MS;
+        const remainingTime = Math.max(0, minimumDisplayTime - (performance.now() - introStartedAtRef.current));
+        let removeIntroTimer = 0;
+        const exitTimer = window.setTimeout(() => {
+            const finishIntro = () => {
+                setShowIntro(false);
+                requestAnimationFrame(() => {
+                    const body = document.body;
+                    body.classList.remove('site-intro-active', 'intro-pending');
+                    if (!reducedMotion) {
+                        document.querySelectorAll<HTMLElement>('#navbar, #hero').forEach((target, index) => {
+                            target.style.setProperty('--intro-delay', `${420 + index * 90}ms`);
+                            target.style.setProperty('--intro-tilt', index % 2 === 0 ? '-4deg' : '4deg');
+                        });
+                        body.classList.add('intro-active');
+                        introAnimationTimerRef.current = window.setTimeout(() => {
+                            body.classList.remove('intro-active');
+                            document.querySelectorAll<HTMLElement>('#navbar, #hero').forEach(target => {
+                                target.style.removeProperty('--intro-delay');
+                                target.style.removeProperty('--intro-tilt');
+                            });
+                        }, INTRO_ANIMATION_DURATION_MS);
+                    }
+                    document.dispatchEvent(new Event('portfolio:intro-complete'));
+                    onComplete();
+                });
+            };
+
+            if (reducedMotion) {
+                finishIntro();
+                return;
+            }
+
+            setIsExiting(true);
+            removeIntroTimer = window.setTimeout(finishIntro, INTRO_EXIT_DURATION_MS);
+        }, remainingTime);
+
+        return () => {
+            window.clearTimeout(exitTimer);
+            window.clearTimeout(removeIntroTimer);
+        };
+    }, [assetsReady, onComplete, showIntro]);
+
+    if (!showIntro) return null;
+
+    return (
+        <div className={`site-intro${isExiting ? ' is-exiting' : ''}`} role="status" aria-label="Loading portfolio">
+            <h2 className="animate" aria-hidden="true">Loading</h2>
+        </div>
+    );
 }

@@ -5,6 +5,8 @@ const AUTO_SCROLL_DEAD_ZONE = 12;
 const AUTO_SCROLL_SPEED_PER_PIXEL = 14;
 const MAX_AUTO_SCROLL_SPEED = 2400;
 const AUTO_SCROLL_EXCLUDED_TARGETS = 'a, button, input, textarea, select, label, summary, audio, video, iframe, [role="button"], [role="link"], [contenteditable="true"]';
+const CURSOR_GLOW_TARGETS = '.hero-button, .contact-submit, .project-selector-button, .projects-all-link, .project-card-link, .project-card-banner, .contact-field-control, .contact-social-link';
+const BUTTON_GLOW_PROXIMITY = 64;
 
 type AutoScrollState = {
     anchorY: number;
@@ -23,6 +25,32 @@ export default function CustomCursor() {
         if (!finePointer.matches) return undefined;
 
         let autoScrollState: AutoScrollState | null = null;
+        let activeButtonGlow: HTMLElement | null = null;
+        const clearButtonGlow = () => {
+            activeButtonGlow?.style.removeProperty('--button-glow-x');
+            activeButtonGlow?.style.removeProperty('--button-glow-y');
+            activeButtonGlow?.style.removeProperty('--button-glow-opacity');
+            activeButtonGlow = null;
+        };
+        const findNearbyButtonGlowTarget = (clientX: number, clientY: number) => {
+            let nearestTarget: HTMLElement | null = null;
+            let nearestDistance = BUTTON_GLOW_PROXIMITY;
+
+            for (const target of document.querySelectorAll<HTMLElement>(CURSOR_GLOW_TARGETS)) {
+                const bounds = target.getBoundingClientRect();
+                if (bounds.width === 0 || bounds.height === 0 || getComputedStyle(target).visibility === 'hidden') continue;
+
+                const distanceX = Math.max(bounds.left - clientX, 0, clientX - bounds.right);
+                const distanceY = Math.max(bounds.top - clientY, 0, clientY - bounds.bottom);
+                const distance = Math.hypot(distanceX, distanceY);
+                if (distance <= nearestDistance) {
+                    nearestTarget = target;
+                    nearestDistance = distance;
+                }
+            }
+
+            return nearestTarget;
+        };
         const stopAutoScroll = () => {
             if (!autoScrollState) return;
             cancelAnimationFrame(autoScrollState.frameId);
@@ -76,6 +104,20 @@ export default function CustomCursor() {
             const isEditing = target?.closest('input:not([type="range"]), textarea, select, [contenteditable="true"]');
             const isInteractive = target?.closest('a, button, [role="button"], summary, input[type="range"]');
             const isContactTextField = Boolean(target?.closest('.contact-field input, .contact-field textarea'));
+            const buttonGlowTarget = findNearbyButtonGlowTarget(event.clientX, event.clientY);
+
+            if (activeButtonGlow !== buttonGlowTarget) {
+                clearButtonGlow();
+                activeButtonGlow = buttonGlowTarget;
+            }
+            if (buttonGlowTarget) {
+                const bounds = buttonGlowTarget.getBoundingClientRect();
+                const buttonGlowX = Math.min(Math.max(event.clientX - bounds.left, 0), bounds.width);
+                const buttonGlowY = Math.min(Math.max(event.clientY - bounds.top, 0), bounds.height);
+                buttonGlowTarget.style.setProperty('--button-glow-x', `${buttonGlowX}px`);
+                buttonGlowTarget.style.setProperty('--button-glow-y', `${buttonGlowY}px`);
+                buttonGlowTarget.style.setProperty('--button-glow-opacity', '1');
+            }
 
             cursor.style.setProperty('--cursor-x', `${event.clientX}px`);
             cursor.style.setProperty('--cursor-y', `${event.clientY}px`);
@@ -115,6 +157,7 @@ export default function CustomCursor() {
         const handlePointerOut = (event: PointerEvent) => {
             if (!event.relatedTarget) {
                 stopAutoScroll();
+                clearButtonGlow();
                 cursor.classList.remove('is-visible', 'is-interactive', 'is-clicking');
             }
         };
@@ -136,6 +179,7 @@ export default function CustomCursor() {
 
         return () => {
             stopAutoScroll();
+            clearButtonGlow();
             document.body.classList.remove('has-custom-cursor');
             document.removeEventListener('pointermove', handlePointerMove);
             document.removeEventListener('pointerdown', handlePointerDown);

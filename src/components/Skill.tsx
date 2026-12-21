@@ -66,14 +66,13 @@ function TechnologyLogo({ name }: { name: string }) {
         );
     }
 
-    const mark = key === 'c#' ? 'C#' : key === 'vscode' ? 'VS' : name.slice(0, 2).toUpperCase();
-    return <span className="skills-tech-logo skills-tech-monogram" aria-hidden="true">{mark}</span>;
+    return <span className="skills-tech-logo skills-tech-placeholder" aria-hidden="true" />;
 }
 
 export default function SkillsSection() {
     const { language, messages, t } = usePortfolio();
-    const linuxTitle = language === 'vi' ? 'Linux Distros' : 'Linux Distros';
-    const linuxDistributions = ['Ubuntu', 'Arch', 'Linux Mint', 'Pop!_OS', 'Debian'];
+    const operatingSystemsTitle = language === 'vi' ? 'Hệ điều hành' : 'Operating Systems';
+    const operatingSystems = ['Windows 11', 'Ubuntu', 'Arch', 'Linux Mint', 'Pop!_OS', 'Debian'];
 
     return (
         <section id="skills" className="skills-section" aria-labelledby="skills-title">
@@ -98,12 +97,12 @@ export default function SkillsSection() {
                             </article>
                         ))}
                         <article className="skills-stack-group">
-                            <h3>{linuxTitle}</h3>
+                            <h3>{operatingSystemsTitle}</h3>
                             <ul>
-                                {linuxDistributions.map(distribution => (
-                                    <li key={distribution}>
-                                        <TechnologyLogo name={distribution} />
-                                        <span>{distribution}</span>
+                                {operatingSystems.map(system => (
+                                    <li key={system}>
+                                        <TechnologyLogo name={system} />
+                                        <span>{system}</span>
                                     </li>
                                 ))}
                             </ul>

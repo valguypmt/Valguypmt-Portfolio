@@ -24,14 +24,21 @@ const footerSocialLinks = [
 function Portfolio() {
     const { t } = usePortfolio();
     const [theme, setTheme] = useState<'dark' | 'light'>(() => localStorage.getItem('site-theme') === 'light' ? 'light' : 'dark');
-    const [focusMode, setFocusMode] = useState(() => localStorage.getItem('site-scroll-mode') !== 'normal');
-    const [lowPerformanceMode, setLowPerformanceMode] = useState(() => localStorage.getItem('site-low-performance') === 'true');
+    const [focusMode, setFocusMode] = useState(() => localStorage.getItem('site-scroll-mode') === 'focus');
+    const [lowPerformanceMode] = useState(() => localStorage.getItem('site-low-performance') === 'true');
+    const focusScrollEnabled = focusMode && !lowPerformanceMode;
     const wallpaperPlaying = !lowPerformanceMode;
+    const [wallpaperReady, setWallpaperReady] = useState(false);
+    const [heroSceneReady, setHeroSceneReady] = useState(false);
+    const [criticalAssetsReady, setCriticalAssetsReady] = useState(false);
+    const [animationsEnabled, setAnimationsEnabled] = useState(false);
     const [activeSection, setActiveSection] = useState('hero');
     const [scrolled, setScrolled] = useState(false);
     const headerVideoRef = useRef<HTMLVideoElement | null>(null);
     const bgOverlayRef = useRef<HTMLDivElement | null>(null);
-
+    const handleHeroSceneReady = useCallback(() => setHeroSceneReady(true), []);
+    const handleIntroComplete = useCallback(() => setAnimationsEnabled(true), []);
+    const assetsReady = wallpaperReady && heroSceneReady && criticalAssetsReady;
     useEffect(() => {
         document.body.classList.toggle('light-theme', theme === 'light');
         document.documentElement.dataset.theme = theme;
@@ -40,58 +47,167 @@ function Portfolio() {
     }, [theme]);
 
     useEffect(() => {
+        let active = true;
+        const assetTimeout = window.setTimeout(() => {
+            console.warn('Critical startup assets did not finish loading in time; continuing with available fallbacks.');
+            if (active) setCriticalAssetsReady(true);
+        }, 12000);
+        const images = Array.from(document.querySelectorAll<HTMLImageElement>('#navbar img, #hero img'));
+        const waitForImage = (image: HTMLImageElement) => new Promise<void>(resolve => {
+            const finish = () => {
+                image.removeEventListener('load', finish);
+                image.removeEventListener('error', finish);
+                if (image.naturalWidth === 0) console.warn(`Could not load a critical image: ${image.currentSrc || image.src}`);
+                if (typeof image.decode === 'function' && image.naturalWidth > 0) {
+                    void image.decode().catch(error => {
+                        console.warn(`Could not decode a critical image: ${image.currentSrc || image.src}`, error);
+                    }).finally(resolve);
+                    return;
+                }
+                resolve();
+            };
+
+            if (image.complete) finish();
+            else {
+                image.addEventListener('load', finish, { once: true });
+                image.addEventListener('error', finish, { once: true });
+            }
+        });
+        const fontsReady = document.fonts?.ready ?? Promise.resolve();
+
+        void Promise.all([fontsReady, ...images.map(waitForImage)]).then(() => {
+            window.clearTimeout(assetTimeout);
+            if (active) setCriticalAssetsReady(true);
+        }).catch(error => {
+            window.clearTimeout(assetTimeout);
+            console.error('Could not finish loading the portfolio fonts and critical images:', error);
+            if (active) setCriticalAssetsReady(true);
+        });
+
+        return () => {
+            active = false;
+            window.clearTimeout(assetTimeout);
+        };
+    }, []);
+
+    useEffect(() => {
         const video = headerVideoRef.current;
-        if (!video) return undefined;
+        if (!video) {
+            setWallpaperReady(true);
+            return undefined;
+        }
 
         const source = video.querySelector('source');
+        const posterUrl = `/assets/images/header-${theme}.webp`;
 
         video.muted = true;
         video.loop = true;
         video.playsInline = true;
-        video.autoplay = wallpaperPlaying;
+        video.autoplay = wallpaperPlaying && !document.body.classList.contains('site-intro-active');
         video.dataset.theme = theme;
-        video.poster = `/assets/images/header-${theme}.webp`;
+        video.poster = posterUrl;
+
+        let ready = false;
+        let readyTimeout = 0;
+        let posterImage: HTMLImageElement | null = null;
+        const markWallpaperReady = () => {
+            if (ready) return;
+            ready = true;
+            window.clearTimeout(readyTimeout);
+            setWallpaperReady(true);
+        };
+        const loadPosterFallback = () => {
+            if (posterImage) return;
+            posterImage = new Image();
+            posterImage.onload = markWallpaperReady;
+            posterImage.onerror = () => {
+                console.warn('Could not load the static header background image.');
+                markWallpaperReady();
+            };
+            posterImage.src = posterUrl;
+            if (posterImage.complete) {
+                if (posterImage.naturalWidth === 0) console.warn('Could not load the static header background image.');
+                markWallpaperReady();
+            }
+        };
+
+        readyTimeout = window.setTimeout(() => {
+            if (ready) return;
+            console.warn('The header background did not become ready in time; continuing with the available fallback.');
+            loadPosterFallback();
+            if (ready) return;
+            readyTimeout = window.setTimeout(() => {
+                if (ready) return;
+                console.warn('The static header background is still unavailable; continuing without it.');
+                markWallpaperReady();
+            }, 3000);
+        }, 10000);
+
         if (!wallpaperPlaying || !source) {
             video.pause();
             video.removeAttribute('src');
             video.load();
-            return undefined;
+            setWallpaperReady(false);
+            loadPosterFallback();
+            return () => {
+                window.clearTimeout(readyTimeout);
+                if (posterImage) {
+                    posterImage.onload = null;
+                    posterImage.onerror = null;
+                }
+            };
         }
 
+        setWallpaperReady(false);
         source.type = theme === 'dark' ? 'video/webm' : 'video/mp4';
         source.src = theme === 'dark' ? '/assets/videos/header-dark.webm' : '/assets/videos/header-light.mp4';
 
         const playVideo = () => {
-            if (wallpaperPlaying && video.paused) {
-                video.play().catch(() => {});
+            if (wallpaperPlaying && video.paused && !document.body.classList.contains('site-intro-active')) {
+                video.play().catch(error => {
+                    if (error instanceof DOMException && (error.name === 'NotAllowedError' || error.name === 'AbortError')) return;
+                    console.warn('Could not start the live wallpaper video.', error);
+                });
             }
+        };
+        const handleWallpaperReady = () => markWallpaperReady();
+        const handleWallpaperError = () => {
+            console.warn('Could not load the live wallpaper; falling back to the static background.', video.error);
+            loadPosterFallback();
         };
         const handleVisibility = () => {
             if (!document.hidden) playVideo();
         };
+        const handleIntroComplete = () => playVideo();
 
-        if (wallpaperPlaying) {
-            video.load();
-            playVideo();
-        } else {
-            video.pause();
-        }
-
+        video.addEventListener('loadeddata', handleWallpaperReady);
+        video.addEventListener('canplay', handleWallpaperReady);
         video.addEventListener('canplay', playVideo);
         video.addEventListener('ended', playVideo);
+        video.addEventListener('error', handleWallpaperError);
         window.addEventListener('pageshow', playVideo);
         document.addEventListener('visibilitychange', handleVisibility);
+        document.addEventListener('portfolio:intro-complete', handleIntroComplete);
+        video.load();
+        playVideo();
+        if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) markWallpaperReady();
+
         return () => {
+            window.clearTimeout(readyTimeout);
+            if (posterImage) {
+                posterImage.onload = null;
+                posterImage.onerror = null;
+            }
+            video.removeEventListener('loadeddata', handleWallpaperReady);
+            video.removeEventListener('canplay', handleWallpaperReady);
             video.removeEventListener('canplay', playVideo);
             video.removeEventListener('ended', playVideo);
+            video.removeEventListener('error', handleWallpaperError);
             window.removeEventListener('pageshow', playVideo);
             document.removeEventListener('visibilitychange', handleVisibility);
+            document.removeEventListener('portfolio:intro-complete', handleIntroComplete);
         };
     }, [theme, wallpaperPlaying]);
-
-    useEffect(() => {
-        localStorage.setItem('site-low-performance', String(lowPerformanceMode));
-    }, [lowPerformanceMode]);
 
     const updateScrollState = useCallback(() => {
         const navbar = document.getElementById('navbar');
@@ -147,18 +263,22 @@ function Portfolio() {
         });
     };
 
+    const togglePerformanceMode = () => {
+        localStorage.setItem('site-low-performance', String(!lowPerformanceMode));
+        window.location.reload();
+    };
+
     return (
         <>
-            <SmoothScroll focusMode={focusMode} />
-            <HeroReveal />
-            <CardsReveal />
+            {animationsEnabled && <SmoothScroll focusMode={focusScrollEnabled} lenisEnabled={!lowPerformanceMode} />}
+            <HeroReveal assetsReady={assetsReady} onComplete={handleIntroComplete} />
+            {animationsEnabled && <CardsReveal />}
             <div id="fixedBg" className={`fixed-bg${wallpaperPlaying ? '' : ' wallpaper-static'}`}>
                 <video
                     ref={headerVideoRef}
                     id="headerVideo"
                     className="fixed-bg-video"
                     data-theme={theme}
-                    autoPlay={wallpaperPlaying}
                     muted
                     loop
                     playsInline
@@ -176,7 +296,7 @@ function Portfolio() {
                 </video>
                 <div ref={bgOverlayRef} id="bgOverlay" style={{ opacity: 0.4 }} />
             </div>
-            {!lowPerformanceMode && <AmbientShapes />}
+            {animationsEnabled && !lowPerformanceMode && <AmbientShapes />}
 
             <Navbar
                 activeSection={activeSection}
@@ -184,15 +304,15 @@ function Portfolio() {
                 theme={theme}
                 onThemeToggle={toggleTheme}
                 lowPerformanceMode={lowPerformanceMode}
-                onLowPerformanceToggle={() => setLowPerformanceMode(mode => !mode)}
-                focusMode={focusMode}
+                onLowPerformanceToggle={togglePerformanceMode}
+                focusMode={focusScrollEnabled}
                 onScrollModeToggle={toggleScrollMode}
                 showSkillsSection={SHOW_SKILLS_SECTION}
             />
 
             <main>
-                <HeroSection threeEnabled={!lowPerformanceMode} />
-                <AboutCard />
+                <HeroSection threeEnabled={!lowPerformanceMode} onSceneReady={handleHeroSceneReady} />
+                <AboutCard animationsEnabled={animationsEnabled} />
                 {SHOW_SKILLS_SECTION && <SkillsSection />}
                 <ProjectsSection />
 
@@ -238,7 +358,13 @@ function Portfolio() {
                     </div>
                 </div>
             </main>
-            <CustomCursor />
+            {animationsEnabled && !lowPerformanceMode && <CustomCursor />}
+            {lowPerformanceMode && (
+                <div className="performance-mode-pill" role="status" aria-live="polite">
+                    <span className="performance-mode-indicator" aria-hidden="true" />
+                    {t('header.performance.activeLabel')}
+                </div>
+            )}
         </>
     );
 }

@@ -254,6 +254,10 @@ body.intro-pending #fixedBg {
   transform: translate3d(0, 10px, 0) scale(1.015);
 }
 
+body.site-intro-active {
+  overflow: hidden;
+}
+
 body.intro-active #fixedBg {
   animation: portfolio-background-reveal 420ms ease-out both;
 }

@@ -3,7 +3,7 @@ import { usePortfolio } from '../PortfolioContext';
 
 const facts = ['name', 'age', 'major', 'education', 'location', 'interests'] as const;
 
-export default function AboutCard() {
+export default function AboutCard({ animationsEnabled }: { animationsEnabled: boolean }) {
     const { t } = usePortfolio();
 
     return (
@@ -27,18 +27,19 @@ export default function AboutCard() {
                             </div>
                         ))}
                     </dl>
-                    <JourneyTimeline />
+                    <JourneyTimeline animationsEnabled={animationsEnabled} />
                 </div>
             </div>
         </section>
     );
 }
 
-function JourneyTimeline() {
+function JourneyTimeline({ animationsEnabled }: { animationsEnabled: boolean }) {
     const { messages, t } = usePortfolio();
     const sectionRef = useRef<HTMLElement | null>(null);
 
     useEffect(() => {
+        if (!animationsEnabled) return undefined;
         const section = sectionRef.current;
         if (!section) return undefined;
         const milestones = Array.from(section.querySelectorAll<HTMLLIElement>('.journey-milestone'));
@@ -68,7 +69,7 @@ function JourneyTimeline() {
         observer.observe(section);
 
         return () => observer.disconnect();
-    }, []);
+    }, [animationsEnabled]);
 
     return (
         <section ref={sectionRef} id="journey" className="journey-section">

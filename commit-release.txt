@@ -1,0 +1,20 @@
+## Valguy's Portfolio v2.4
+
+A more reliable loading experience, dependable contact delivery, and a smoother mobile layout.
+
+### Included
+
+- Updated the intro to wait for critical assets before revealing the page, once the loading text is fully visible.
+- Added a Vercel serverless SMTP endpoint for contact-form delivery, with environment-based configuration and validation.
+- Refined HeroScene scaling and responsive rendering. Low-performance mode disables the live wallpaper, Three.js scenes, Lenis, the custom cursor, and focus scrolling; it hides the scroll-mode control and shows a persistent status pill.
+- Improved mobile header controls, including wider music controls for easier tapping.
+- Made standard scrolling the default and refined section borders, theme highlights, and mobile layouts.
+- Improved email-copy feedback and refreshed project visuals, contact details, translations, and setup documentation.
+
+**Full Changelog**: https://github.com/valguypmt/Valguypmt-Portfolio/compare/v2.3...v2.4
+
+## Commit
+
+feat: polish loading, contact delivery, and mobile UX
+
+Wait for critical assets before revealing the page, add server-side SMTP contact delivery, and improve mobile controls. Expand low-performance mode to disable resource-intensive visual and scrolling effects with a clear on-page status.

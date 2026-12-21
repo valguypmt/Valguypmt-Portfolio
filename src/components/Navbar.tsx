@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { usePortfolio } from '../PortfolioContext';
 import useBackgroundMusic from './MusicControl';
 import { MusicIcon, PerformanceIcon, ScrollModeIcon, ThemeIcon } from './Icons';
@@ -21,18 +21,9 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
     const headerRef = useRef<HTMLElement | null>(null);
     const musicWrapRef = useRef<HTMLDivElement | null>(null);
     const mobileNavToggleRef = useRef<HTMLButtonElement | null>(null);
-    const pressTimerRef = useRef<number>(0);
-    const dismissTimerRef = useRef<number>(0);
-    const suppressClickRef = useRef<boolean>(false);
     const [volumeOpen, setVolumeOpen] = useState(false);
     const [mobileNavOpen, setMobileNavOpen] = useState(false);
     const [logoFailed, setLogoFailed] = useState(false);
-
-    const openVolume = () => {
-        setVolumeOpen(true);
-        window.clearTimeout(dismissTimerRef.current);
-        dismissTimerRef.current = window.setTimeout(() => setVolumeOpen(false), 5000);
-    };
 
     useEffect(() => {
         const handlePointerDown = (event: PointerEvent) => {
@@ -45,7 +36,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
             if (event.key === 'Escape') {
                 if (volumeOpen) {
                     setVolumeOpen(false);
-                    musicWrapRef.current?.querySelector<HTMLButtonElement>('.music-control')?.focus();
+                    musicWrapRef.current?.querySelector<HTMLButtonElement>('.music-volume-toggle')?.focus();
                 } else if (mobileNavOpen) {
                     setMobileNavOpen(false);
                     mobileNavToggleRef.current?.focus();
@@ -57,29 +48,8 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
         return () => {
             document.removeEventListener('pointerdown', handlePointerDown);
             document.removeEventListener('keydown', handleKeyDown);
-            window.clearTimeout(pressTimerRef.current);
-            window.clearTimeout(dismissTimerRef.current);
         };
     }, [mobileNavOpen, volumeOpen]);
-
-    const handleMusicPointerDown = (event: ReactPointerEvent<HTMLButtonElement>) => {
-        if (event.pointerType !== 'touch') return;
-        pressTimerRef.current = window.setTimeout(() => {
-            openVolume();
-            suppressClickRef.current = true;
-            window.setTimeout(() => {
-                suppressClickRef.current = false;
-            }, 1000);
-        }, 500);
-    };
-    const cancelMusicPress = () => window.clearTimeout(pressTimerRef.current);
-    const handleMusicClick = () => {
-        if (suppressClickRef.current) {
-            suppressClickRef.current = false;
-            return;
-        }
-        music.toggle();
-    };
 
     const links = [
         ['hero', 'header.navigation.home'],
@@ -89,6 +59,7 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
         ['contact', 'header.navigation.contact']
     ] as const;
     const visibleLinks = links.filter(([id]) => showSkillsSection || id !== 'skills');
+    const scrollModeLabel = t(focusMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toFocus');
 
     return (
         <>
@@ -154,17 +125,19 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                     >
                         <PerformanceIcon lowPerformance={lowPerformanceMode} />
                     </button>
-                    <button
-                        className="header-control scroll-mode-control"
-                        type="button"
-                        aria-label={t(focusMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toFocus')}
-                        aria-pressed={focusMode}
-                        data-selected={focusMode ? 'focus' : 'normal'}
-                        title={t(focusMode ? 'header.scrollMode.toNormal' : 'header.scrollMode.toFocus')}
-                        onClick={onScrollModeToggle}
-                    >
-                        <ScrollModeIcon focus={focusMode} />
-                    </button>
+                    {!lowPerformanceMode && (
+                        <button
+                            className="header-control scroll-mode-control"
+                            type="button"
+                            aria-label={scrollModeLabel}
+                            aria-pressed={focusMode}
+                            data-selected={focusMode ? 'focus' : 'normal'}
+                            title={scrollModeLabel}
+                            onClick={onScrollModeToggle}
+                        >
+                            <ScrollModeIcon focus={focusMode} />
+                        </button>
+                    )}
                     <div ref={musicWrapRef} className={`music-control-wrap${volumeOpen ? ' is-volume-open' : ''}`}>
                         <button
                             className="header-control music-control"
@@ -173,15 +146,24 @@ export default function Navbar({ activeSection, scrolled, theme, onThemeToggle, 
                             aria-pressed={music.playing}
                             data-selected={music.unavailable ? 'unavailable' : music.playing ? 'playing' : 'muted'}
                             title={music.label}
-                            onPointerDown={handleMusicPointerDown}
-                            onPointerUp={cancelMusicPress}
-                            onPointerCancel={cancelMusicPress}
-                            onPointerLeave={cancelMusicPress}
-                            onClick={handleMusicClick}
+                            onClick={music.toggle}
                         >
                             <MusicIcon muted={!music.playing} />
                         </button>
-                        <div className="music-volume-panel" role="group" aria-label={t('header.music.volumeLabel')}>
+                        <button
+                            className="header-control music-volume-toggle"
+                            type="button"
+                            aria-label={t(`header.music.${volumeOpen ? 'hideVolume' : 'showVolume'}`)}
+                            aria-expanded={volumeOpen}
+                            aria-controls="music-volume-panel"
+                            title={t(`header.music.${volumeOpen ? 'hideVolume' : 'showVolume'}`)}
+                            onClick={() => setVolumeOpen(open => !open)}
+                        >
+                            <svg className="music-volume-toggle-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="m6 9 6 6 6-6" />
+                            </svg>
+                        </button>
+                        <div id="music-volume-panel" className="music-volume-panel" role="group" aria-label={t('header.music.volumeLabel')}>
                             <label className="music-volume-label" htmlFor="musicVolume">{t('header.music.volume')}</label>
                             <input
                                 id="musicVolume"

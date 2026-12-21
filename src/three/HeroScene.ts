@@ -13,7 +13,6 @@ type LogoPointDef = {
   z: number
 }
 
-// Hand-placed points define the logo; small depth offsets add motion.
 const LOGO_POINTS = {
   leftTip: { x: -2.68, y: 0.52, z: 0.02, mag: 2.25, bv: 0.05 },
   leftJoin: { x: -2.19, y: -0.12, z: -0.04, mag: 2.65, bv: 0.18 },
@@ -979,7 +978,7 @@ export function initHeroThree(host: HTMLElement): HeroThree | null {
   }
 
   const applyComposition = () => {
-    const scale = tierName === "mobile" ? 1.12 : tierName === "tablet" ? 1.05 : 1
+    const scale = tierName === "mobile" ? 1.25 : tierName === "tablet" ? 1.17 : 1.12
     root.position.set(0, tierName === "mobile" ? 0.08 : 0, 0)
     root.scale.setScalar(scale)
   }
@@ -1305,7 +1304,7 @@ export function initHeroThree(host: HTMLElement): HeroThree | null {
   }
 
   const startLoop = () => {
-    if (raf || reduced) return
+    if (raf || reduced || document.body.classList.contains("site-intro-active")) return
     prevNow = 0
     time = 0
     lastPulseChange = 0
@@ -1363,6 +1362,7 @@ export function initHeroThree(host: HTMLElement): HeroThree | null {
     docHidden = document.visibilityState === "hidden"
     if (!docHidden) prevNow = 0
   }
+  const onIntroComplete = () => startLoop()
   const onContextLost = (e: Event) => {
     e.preventDefault()
     contextLost = true
@@ -1374,6 +1374,7 @@ export function initHeroThree(host: HTMLElement): HeroThree | null {
   }
 
   document.addEventListener("visibilitychange", onVisibility)
+  document.addEventListener("portfolio:intro-complete", onIntroComplete)
   reduceMql.addEventListener("change", onReduceChange)
 
   const themeObs = new MutationObserver(() => applyTheme())
@@ -1406,6 +1407,7 @@ export function initHeroThree(host: HTMLElement): HeroThree | null {
     io.disconnect()
     themeObs.disconnect()
     document.removeEventListener("visibilitychange", onVisibility)
+    document.removeEventListener("portfolio:intro-complete", onIntroComplete)
     reduceMql.removeEventListener("change", onReduceChange)
     window.removeEventListener("scroll", onScroll)
     window.removeEventListener("pointermove", onPointerMove)

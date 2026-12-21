@@ -1,4 +1,4 @@
-import { type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { usePortfolio } from '../PortfolioContext';
 import { ArrowIcon } from './Icons';
 
@@ -6,10 +6,11 @@ const socialLinks = [
     { key: 'facebook', href: 'https://www.facebook.com/valguypmt', icon: 'facebook' },
     { key: 'discord', href: 'https://discord.com/users/892308773899739147', icon: 'discord' },
     { key: 'zalo', href: 'https://zalo.me/0911252707', icon: 'zalo' },
-    { key: 'email', href: 'mailto:valguypmt@gmail.com', icon: 'email' }
+    { key: 'email', icon: 'email' }
 ] as const;
 
 type SocialIconType = (typeof socialLinks)[number]['icon'];
+type EmailCopyStatus = 'copied' | 'copyFailed' | null;
 
 function SocialIcon({ type }: { type: SocialIconType }) {
     if (type === 'zalo') return <span className="contact-social-icon contact-icon-zalo" aria-hidden="true">Za</span>;
@@ -37,22 +38,77 @@ function SocialIcon({ type }: { type: SocialIconType }) {
     return null;
 }
 
+function CopyIcon({ copied }: { copied: boolean }) {
+    return (
+        <svg className="contact-social-copy-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            {copied
+                ? <path d="m5 12 4 4L19 6" />
+                : <><rect x="8" y="8" width="13" height="13" rx="2" /><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" /></>}
+        </svg>
+    );
+}
+
 export default function ContactCard() {
     const { t } = usePortfolio();
+    const [isSending, setIsSending] = useState(false);
+    const [submissionStatus, setSubmissionStatus] = useState<'success' | 'error' | null>(null);
+    const [emailCopyStatus, setEmailCopyStatus] = useState<EmailCopyStatus>(null);
+    const emailCopyTimeoutRef = useRef<number | null>(null);
 
-    const sendMessage = (event: FormEvent<HTMLFormElement>) => {
+    const showEmailCopyStatus = (status: Exclude<EmailCopyStatus, null>) => {
+        if (emailCopyTimeoutRef.current !== null) window.clearTimeout(emailCopyTimeoutRef.current);
+        setEmailCopyStatus(status);
+        emailCopyTimeoutRef.current = window.setTimeout(() => {
+            setEmailCopyStatus(null);
+            emailCopyTimeoutRef.current = null;
+        }, 3000);
+    };
+
+    useEffect(() => () => {
+        if (emailCopyTimeoutRef.current !== null) window.clearTimeout(emailCopyTimeoutRef.current);
+    }, []);
+
+    const copyEmail = async () => {
+        try {
+            if (!navigator.clipboard?.writeText) throw new Error('Clipboard API is unavailable.');
+            await navigator.clipboard.writeText(t('contact.social.email.description'));
+            showEmailCopyStatus('copied');
+        } catch (error) {
+            console.error('Could not copy the contact email address.', error);
+            showEmailCopyStatus('copyFailed');
+        }
+    };
+
+    const sendMessage = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const formData = new FormData(event.currentTarget);
-        const name = String(formData.get('name')).trim();
-        const email = String(formData.get('email')).trim();
-        const subject = String(formData.get('subject')).trim();
-        const message = String(formData.get('message')).trim();
-        const body = t('contact.form.emailTemplate')
-            .replace('{name}', name)
-            .replace('{email}', email)
-            .replace('{message}', message);
+        if (isSending) return;
 
-        window.location.href = `mailto:valguypmt@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const form = event.currentTarget;
+        const formData = new FormData(event.currentTarget);
+        const name = String(formData.get('name') ?? '').trim();
+        const email = String(formData.get('email') ?? '').trim();
+        const subject = String(formData.get('subject') ?? '').trim();
+        const message = String(formData.get('message') ?? '').trim();
+        const website = String(formData.get('website') ?? '').trim();
+
+        setIsSending(true);
+        setSubmissionStatus(null);
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, subject, message, website })
+            });
+            if (!response.ok) throw new Error(`Contact API returned ${response.status}.`);
+
+            form.reset();
+            setSubmissionStatus('success');
+        } catch (error) {
+            console.error('Contact form submission failed.', error);
+            setSubmissionStatus('error');
+        } finally {
+            setIsSending(false);
+        }
     };
 
     return (
@@ -66,45 +122,100 @@ export default function ContactCard() {
                     </div>
                     <div className="contact-layout">
                         <form className="contact-form" onSubmit={sendMessage}>
+                            <div className="contact-form-honeypot" aria-hidden="true">
+                                <label htmlFor="contact-website">Leave this field empty</label>
+                                <input id="contact-website" type="text" name="website" tabIndex={-1} autoComplete="off" />
+                            </div>
                             <div className="contact-fields">
                                 <label className="contact-field">
                                     <span>{t('contact.form.name')}</span>
-                                    <input type="text" name="name" autoComplete="name" placeholder={t('contact.form.namePlaceholder')} required />
+                                    <div className="contact-field-control">
+                                        <input type="text" name="name" autoComplete="name" placeholder={t('contact.form.namePlaceholder')} required />
+                                    </div>
                                 </label>
                                 <label className="contact-field">
                                     <span>{t('contact.form.email')}</span>
-                                    <input type="email" name="email" autoComplete="email" placeholder={t('contact.form.emailPlaceholder')} required />
+                                    <div className="contact-field-control">
+                                        <input type="email" name="email" autoComplete="email" placeholder={t('contact.form.emailPlaceholder')} required />
+                                    </div>
                                 </label>
                                 <label className="contact-field contact-field-wide">
                                     <span>{t('contact.form.subject')}</span>
-                                    <input type="text" name="subject" placeholder={t('contact.form.subjectPlaceholder')} required />
+                                    <div className="contact-field-control">
+                                        <input type="text" name="subject" placeholder={t('contact.form.subjectPlaceholder')} required />
+                                    </div>
                                 </label>
                                 <label className="contact-field contact-field-wide">
                                     <span>{t('contact.form.message')}</span>
-                                    <textarea name="message" rows={5} placeholder={t('contact.form.messagePlaceholder')} required />
+                                    <div className="contact-field-control">
+                                        <textarea name="message" rows={5} placeholder={t('contact.form.messagePlaceholder')} required />
+                                    </div>
                                 </label>
                             </div>
                             <div className="contact-form-footer">
-                                <button className="contact-submit" type="submit">
-                                    <span>{t('contact.form.submit')}</span>
+                                <button className="contact-submit hero-button" type="submit" disabled={isSending}>
+                                    <span>{t(isSending ? 'contact.form.sending' : 'contact.form.submit')}</span>
                                     <ArrowIcon />
                                 </button>
+                                {submissionStatus && (
+                                    <p
+                                        className={`contact-form-status is-${submissionStatus}`}
+                                        role={submissionStatus === 'error' ? 'alert' : 'status'}
+                                        aria-live={submissionStatus === 'error' ? 'assertive' : 'polite'}
+                                    >
+                                        {t(`contact.form.${submissionStatus}`)}
+                                    </p>
+                                )}
                             </div>
                         </form>
 
                         <aside className="contact-links" aria-label={t('contact.socialLabel')}>
                             <h3>{t('contact.socialHeading')}</h3>
                             <div className="contact-social-list">
-                                {socialLinks.map(link => (
-                                    <a className="contact-social-link" href={link.href} target={link.key === 'email' ? undefined : '_blank'} rel={link.key === 'email' ? undefined : 'noopener noreferrer'} key={link.key}>
-                                        <SocialIcon type={link.icon} />
-                                        <span className="contact-social-copy">
-                                            <strong>{t(`contact.social.${link.key}.name`)}</strong>
-                                            <small>{t(`contact.social.${link.key}.description`)}</small>
-                                        </span>
-                                        <ArrowIcon className="contact-social-arrow" diagonal />
-                                    </a>
-                                ))}
+                                {socialLinks.map(link => {
+                                    const isEmail = link.key === 'email';
+                                    const name = isEmail && emailCopyStatus
+                                        ? t(`contact.social.email.${emailCopyStatus}`)
+                                        : t(`contact.social.${link.key}.name`);
+                                    const content = (
+                                        <>
+                                            <SocialIcon type={link.icon} />
+                                            <span className="contact-social-copy">
+                                                <strong aria-live={isEmail ? 'polite' : undefined}>{name}</strong>
+                                                <small>{t(`contact.social.${link.key}.description`)}</small>
+                                            </span>
+                                            {isEmail
+                                                ? <CopyIcon copied={emailCopyStatus === 'copied'} />
+                                                : <ArrowIcon className="contact-social-arrow" diagonal />}
+                                        </>
+                                    );
+
+                                    if (isEmail) {
+                                        return (
+                                            <button
+                                                className="contact-social-link"
+                                                type="button"
+                                                aria-label={`${t('contact.social.email.name')}: ${t('contact.social.email.description')}`}
+                                                onClick={copyEmail}
+                                                key={link.key}
+                                            >
+                                                {content}
+                                            </button>
+                                        );
+                                    }
+
+                                    return (
+                                        <a
+                                            className="contact-social-link"
+                                            href={link.href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            key={link.key}
+                                        >
+                                            {content}
+                                        </a>
+                                    );
+                                })}
                             </div>
                         </aside>
                     </div>
