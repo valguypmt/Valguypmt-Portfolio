@@ -11,6 +11,11 @@
   transition: opacity 260ms ease, visibility 260ms ease;
 }
 
+body.light-theme .site-intro {
+  background-color: #eef0f3;
+  color: #17191c;
+}
+
 .site-intro.is-exiting {
   visibility: hidden;
   opacity: 0;
