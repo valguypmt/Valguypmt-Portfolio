@@ -1,6 +1,10 @@
 # Valguy's Portfolio
 
-My personal portfolio website, featuring information about me, my projects, and ways to get in touch!
+> My personal portfolio website, featuring information about me, my projects, and ways to get in touch!
+
+## Overview
+
+This portfolio introduces about Valguy, showcases selected projects, and provides a contact form for inquiries. Built with React, TypeScript, and Three.js, it delivers a modern visual style and an engaging, interactive experience.
 
 ## Features
 
@@ -35,10 +39,8 @@ My personal portfolio website, featuring information about me, my projects, and 
 ├── .gitignore
 ├── mail.html                               # EmailJS message template body
 ├── index.html                              # HTML document shell
-├── LICENSE.md
 ├── package.json                            # Dependencies and scripts
 ├── package-lock.json                       # Locked dependency versions
-├── README.md                               # Project overview and setup
 ├── tsconfig.json                           # TypeScript configuration
 ├── vercel.json                             # Vercel deployment settings
 ├── vite.config.mjs                         # Vite configuration
@@ -98,20 +100,23 @@ My personal portfolio website, featuring information about me, my projects, and 
 
 ## Development
 
-Requires Node.js 22.13.0 or later and npm. Install the locked dependencies and start the Vite development server:
+Requires Node.js 22.13.0 or later and npm. Set the EmailJS service ID, template ID, and public key in the ignored `.env.local` file before running the app.
 
 ```bash
+# Install dependencies
 npm ci
-npm run dev
-```
 
-Set the EmailJS service ID, template ID, and public key in the ignored `.env.local` file before starting Vite.
-
-Run the TypeScript check and create a production build with:
-
-```bash
+# Check TypeScript types
 npm run typecheck
+
+# Build the production app
 npm run build
+
+# Run the development server
+npm run dev
+
+# Preview the production build locally
+npm run preview
 ```
 
 ### Configure Contact Form
