@@ -98,31 +98,6 @@ This portfolio introduces about Valguy, showcases selected projects, and provide
     └── main.tsx                            # React entry point
 ```
 
-## Development
+## License
 
-Requires Node.js 22.13.0 or later and npm. Set the EmailJS service ID, template ID, and public key in the ignored `.env.local` file before running the app.
-
-```bash
-# Install dependencies
-npm ci
-
-# Check TypeScript types
-npm run typecheck
-
-# Build the production app
-npm run build
-
-# Run the development server
-npm run dev
-
-# Preview the production build locally
-npm run preview
-```
-
-### Configure Contact Form
-
-Create an EmailJS email service and template. Use [mail.html](./mail.html) as the template body. Set the template's **To Email** to your inbox, **Reply-To** to `{{reply_to}}`, and **Subject** to `{{subject}}`. The body uses `{{from_name}}`, `{{from_email}}`, `{{subject}}`, and `{{message}}`. Keep the recipient fixed in the EmailJS template rather than accepting a recipient from the browser.
-
-Set `VITE_EMAILJS_SERVICE_ID`, `VITE_EMAILJS_TEMPLATE_ID`, and `VITE_EMAILJS_PUBLIC_KEY` in `.env.local` for local testing and in the Vercel project's environment variables for deployment. Redeploy after changing Vercel variables. Restrict allowed origins in EmailJS to your website domains.
-
-The EmailJS public key is intended for browser use. Do not add a private key or SMTP password to `VITE_` variables.
+© 2026 Valguy. All rights reserved.
