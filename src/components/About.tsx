@@ -77,7 +77,7 @@ function JourneyTimeline({ animationsEnabled }: { animationsEnabled: boolean }) 
                 <div className="journey-track-scroll" role="region" aria-label={t('journey.timelineLabel')} tabIndex={0}>
                     <ol className="journey-track">
                         {messages.journey.milestones.map((milestone, index) => (
-                            <li className="journey-milestone" key={`${milestone.year}-${index}`}>
+                            <li className="journey-milestone" key={index}>
                                 <span className="journey-year">{milestone.year}</span>
                                 <h3>{milestone.title}</h3>
                                 <p>{milestone.description}</p>

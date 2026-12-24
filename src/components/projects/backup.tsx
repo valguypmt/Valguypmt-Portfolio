@@ -6,6 +6,9 @@ export const project: Project = {
     description: 'A Windows program for creating manual and scheduled backups of the files and folders you care about.',
     technologies: ['Window program', 'C#', '.NET 10', 'WPF'],
     image: '/assets/images/projects/backup.webp',
-    logo: '/assets/images/projects/logo-backup.webp',
+    logo: {
+        dark: '/assets/images/projects/logo-backup-dark.webp',
+        light: '/assets/images/projects/logo-backup-light.webp'
+    },
     repository: 'https://github.com/valguypmt/Simple-Auto-Backup'
 };
